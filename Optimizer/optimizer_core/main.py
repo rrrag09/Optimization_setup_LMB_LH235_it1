@@ -174,8 +174,26 @@ def load_config() -> Dict[str, Any]:
 
             if search_space:
                 config['search_space'] = search_space
+            elif 'search_space' in config and isinstance(config['search_space'], dict):
+                # Normalize raw YAML lists back into structured dictionary
+                norm_space = {}
+                for param, vals in config['search_space'].items():
+                    if isinstance(vals, list) and len(vals) >= 2:
+                        start, end = float(vals[0]), float(vals[1])
+                        step = float(vals[2]) if len(vals) >= 3 else 0.0
+                        start_str = str(vals[0])
+                        decimals = len(start_str.split('.')[1]) if '.' in start_str else 0
+                        decimals = min(max(decimals, 0), 6)
+                        v_type = "int" if decimals == 0 else "float"
+                        if start == end:
+                            norm_space[param] = {"type": "fixed", "value": start, "value_type": v_type}
+                        else:
+                            norm_space[param] = {"type": "range", "bounds": [start, end], "step": step, "decimals": decimals, "value_type": v_type}
+                if norm_space:
+                    config['search_space'] = norm_space
                 
             logger.info(f"Loaded configuration entirely from {inputs_path}")
+
         except Exception as e:
             logger.error(f"Error reading {inputs_path}: {e}")
             print(f"DEBUG: Error reading {inputs_path}: {e}")

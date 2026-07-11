@@ -1,0 +1,24 @@
+============================================================
+STARTING OPTIMIZATION RUN AT Sun Jul 12 01:26:09 2026
+============================================================
+
+1. USER CONFIGURATION
+------------------------------
+User-defined Parameter Ranges:
+  - lsp: Min = -20.0, Max = 20.0
+  - DC: Min = 1.0, Max = 40.0
+  - case: Min = 1.0, Max = 40.0
+  - clearance: Min = 0.02, Max = 0.09
+
+Cost Function Weights Set by User:
+  - Total_powerloss: 0.5
+  - Wear_depth: 0.5
+
+Optimization Settings:
+  - Total Iterations: 50
+  - Batch Size: 20
+
+============================================================
+EXECUTION LOGS
+============================================================
+

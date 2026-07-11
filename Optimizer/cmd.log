@@ -1,0 +1,43 @@
+2026-07-12 01:26:09,278 - optimizer_core.main - INFO - Starting Optimization Framework at Sun Jul 12 01:26:09 2026
+2026-07-12 01:26:09,309 - optimizer_core.optimizers.hybrid_optimizer - INFO - Hybrid setup: algo=NGOpt, pool=['NGOpt', 'CMA', 'DE', 'PSO', 'TwoPointsDE', 'RandomSearch'], ensemble=True, budget=50
+2026-07-12 01:26:09,685 - optimizer_core.main - INFO - [Distributed] Asked for 20 trials. asks=20, dispatches=0
+2026-07-12 01:26:09,700 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 0 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=19)
+2026-07-12 01:26:09,700 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 0: {'lsp': 0.0, 'DC': 20, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,700 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 1 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=18)
+2026-07-12 01:26:09,700 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 1: {'lsp': 18.0, 'DC': 2, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,716 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 2 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=17)
+2026-07-12 01:26:09,716 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 2: {'lsp': 0.0, 'DC': 20, 'case': 15, 'clearance': 0.054}
+2026-07-12 01:26:09,731 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 3 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=16)
+2026-07-12 01:26:09,731 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 3: {'lsp': -5.0, 'DC': 26, 'case': 34, 'clearance': 0.076}
+2026-07-12 01:26:09,747 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 4 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=15)
+2026-07-12 01:26:09,747 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 4: {'lsp': 0.0, 'DC': 36, 'case': 36, 'clearance': 0.056}
+2026-07-12 01:26:09,747 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 5 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=14)
+2026-07-12 01:26:09,747 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 5: {'lsp': -10.0, 'DC': 20, 'case': 20, 'clearance': 0.032}
+2026-07-12 01:26:09,763 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 6 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=13)
+2026-07-12 01:26:09,763 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 6: {'lsp': 0.0, 'DC': 18, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,778 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 7 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=12)
+2026-07-12 01:26:09,778 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 7: {'lsp': 20.0, 'DC': 20, 'case': 20, 'clearance': 0.024}
+2026-07-12 01:26:09,794 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 8 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=11)
+2026-07-12 01:26:09,794 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 8: {'lsp': 0.0, 'DC': 22, 'case': 20, 'clearance': 0.026}
+2026-07-12 01:26:09,794 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 9 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=10)
+2026-07-12 01:26:09,794 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 9: {'lsp': 12.0, 'DC': 20, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,810 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 10 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=9)
+2026-07-12 01:26:09,810 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 10: {'lsp': -16.0, 'DC': 20, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,825 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 11 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=8)
+2026-07-12 01:26:09,825 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 11: {'lsp': 0.0, 'DC': 20, 'case': 20, 'clearance': 0.07}
+2026-07-12 01:26:09,841 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 12 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=7)
+2026-07-12 01:26:09,841 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 12: {'lsp': 0.0, 'DC': 20, 'case': 10, 'clearance': 0.028}
+2026-07-12 01:26:09,841 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 13 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=6)
+2026-07-12 01:26:09,841 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 13: {'lsp': 0.0, 'DC': 20, 'case': 30, 'clearance': 0.056}
+2026-07-12 01:26:09,856 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 14 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=5)
+2026-07-12 01:26:09,856 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 14: {'lsp': 0.0, 'DC': 39, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,856 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 15 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=4)
+2026-07-12 01:26:09,872 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 15: {'lsp': 20.0, 'DC': 20, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,872 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 16 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=3)
+2026-07-12 01:26:09,872 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 16: {'lsp': 4.0, 'DC': 20, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,888 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 17 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=2)
+2026-07-12 01:26:09,888 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 17: {'lsp': 0.0, 'DC': 32, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,903 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 18 -> \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files (pid=-1, idle_remaining=1)
+2026-07-12 01:26:09,903 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 18: {'lsp': 0.0, 'DC': 4, 'case': 20, 'clearance': 0.056}
+2026-07-12 01:26:09,903 - simulation_interface.distributed.dispatcher - INFO - [WorkerPool] Dispatched trial 19 -> \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files (pid=-1, idle_remaining=0)
+2026-07-12 01:26:09,903 - optimizer_core.main - INFO - [Distributed] Scheduling Trial 19: {'lsp': 0.0, 'DC': 8, 'case': 20, 'clearance': 0.056}
