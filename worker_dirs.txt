@@ -1,0 +1,31 @@
+﻿# ==============================================================================
+# WORKER DIRECTORIES FOR DISTRIBUTED CASPAR OPTIMIZATION
+# ==============================================================================
+#
+# One absolute path per line.  Each path must point to a copy of Sim_files\
+# (containing IM\ and T60_2850rpm_8bar_100d_base\) that has been staged with:
+#
+#   * worker_sim.py          (from Optimizer\simulation_interface\distributed\)
+#   * input_generator.py     (from Optimizer\optimizer_core\)
+#   * data_extractor.py      (from Optimizer\optimizer_core\)
+#
+# UNC paths are strongly preferred over drive letters — drive letters are
+# session-scoped on Windows and may not resolve for services or scheduled tasks.
+#
+# Examples (commented out — replace with your real paths):
+#
+#   \\RD-MACHINE-01\d$\sim_node_1\Sim_files
+#   \\RD-MACHINE-02\d$\sim_node_2\Sim_files
+#   D:\sim_node_3\Sim_files
+#   C:\local_sim\Sim_files
+
+\\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files
+\\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files
+
+
+#
+# Lines starting with '#' are ignored, as are blank lines.
+#
+# To activate distributed mode, also set `distributed.enabled: 1` in input.txt.
+# Leave this file empty (or absent) to run all trials in-process.
+# ==============================================================================

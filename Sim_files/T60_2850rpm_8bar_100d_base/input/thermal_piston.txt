@@ -1,0 +1,49 @@
+// ------------------------- general informations -------------------------- //
+
+section general
+
+// mesh file
+meshFile	..\IM\pistoncylinder\thermal\V30G205_P_th.inp
+// inertial relief option: 1->active, 0->not active
+IR		1
+// max number of iterations for the linear solver
+maxIters		2000
+// solver tolerance
+tolerance		1E-06
+
+
+endsection
+
+// -------------------------- Volume sets ---------------------------------- //
+// list of volume set and associated material name (located in materials.txt)
+
+section materials
+piston_volume    Piston_steel
+
+endsection
+
+// -------------------------- Boundaries ---------------------------------- //
+
+section boundary
+
+type    mixed
+set     case
+Tinf	69.63     	// [C]
+h      5000	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     DC
+Tinf      64.305	// [C]
+h	5788	// [W/Km^2]
+
+
+endsection
+
+
+// -------------------------- Constraints ---------------------------------- //
+

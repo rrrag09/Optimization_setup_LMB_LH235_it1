@@ -1,0 +1,921 @@
+============================================================
+STARTING OPTIMIZATION RUN AT Wed Jul  8 19:23:14 2026
+============================================================
+
+1. USER CONFIGURATION
+------------------------------
+User-defined Parameter Ranges:
+  - lsp: Min = -20.0, Max = 20.0
+  - DC: Min = 1.0, Max = 40.0
+  - case: Min = 1.0, Max = 40.0
+
+Cost Function Weights Set by User:
+  - Mechanical_Power_Loss: 0.5
+  - CF_Case: 0.25
+  - Max_Piston_Contact_Pressure: 0.25
+
+Optimization Settings:
+  - Total Iterations: 50
+  - Batch Size: 20
+
+============================================================
+EXECUTION LOGS
+============================================================
+
+--- Trial 18 ---
+Testing Parameters: [lsp = 8.2, DC = 20, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 140.68
+Recorded Metrics:
+  - Mechanical_Power_Loss: 140.68
+  - CF_Case: 2.42
+  - Max_Piston_Contact_Pressure: 42.56
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 18 = 81.58
+------------------------------
+
+--- Trial 2 ---
+Testing Parameters: [lsp = 9.4, DC = 20, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 141.67
+Recorded Metrics:
+  - Mechanical_Power_Loss: 141.67
+  - CF_Case: 3.32
+  - Max_Piston_Contact_Pressure: 43.77
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 2 = 82.61
+------------------------------
+
+--- Trial 4 ---
+Testing Parameters: [lsp = -9.3, DC = 20, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 110.47
+Recorded Metrics:
+  - Mechanical_Power_Loss: 110.47
+  - CF_Case: 0.72
+  - Max_Piston_Contact_Pressure: 21.36
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 3.00
+  - Piston_Txt_Row_Count: 1350.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 4 = 72.91
+------------------------------
+
+--- Trial 9 ---
+Testing Parameters: [lsp = 6.9, DC = 32, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 169.00
+Recorded Metrics:
+  - Mechanical_Power_Loss: 169.00
+  - CF_Case: 3.20
+  - Max_Piston_Contact_Pressure: 53.12
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 9 = 98.58
+------------------------------
+
+--- Trial 6 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 17]
+Simulation completed successfully.
+Mechanical Power Loss: 151.84
+Recorded Metrics:
+  - Mechanical_Power_Loss: 151.84
+  - CF_Case: 24.32
+  - Max_Piston_Contact_Pressure: 55.38
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 6 = 95.84
+------------------------------
+
+--- Trial 11 ---
+Testing Parameters: [lsp = 15.4, DC = 28, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 202.09
+Recorded Metrics:
+  - Mechanical_Power_Loss: 202.09
+  - CF_Case: 13.15
+  - Max_Piston_Contact_Pressure: 56.58
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 11 = 118.48
+------------------------------
+
+--- Trial 12 ---
+Testing Parameters: [lsp = -4.1, DC = 20, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 130.52
+Recorded Metrics:
+  - Mechanical_Power_Loss: 130.52
+  - CF_Case: 0.44
+  - Max_Piston_Contact_Pressure: 35.86
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 12 = 74.33
+------------------------------
+
+--- Trial 16 ---
+Testing Parameters: [lsp = 0.0, DC = 22, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 137.12
+Recorded Metrics:
+  - Mechanical_Power_Loss: 137.12
+  - CF_Case: 0.56
+  - Max_Piston_Contact_Pressure: 39.21
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 16 = 78.50
+------------------------------
+
+--- Trial 14 ---
+Testing Parameters: [lsp = 0.0, DC = 27, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 160.40
+Recorded Metrics:
+  - Mechanical_Power_Loss: 160.40
+  - CF_Case: 1.06
+  - Max_Piston_Contact_Pressure: 54.64
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 14 = 94.12
+------------------------------
+
+--- Trial 0 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 142.54
+Recorded Metrics:
+  - Mechanical_Power_Loss: 142.54
+  - CF_Case: 0.56
+  - Max_Piston_Contact_Pressure: 41.88
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 0 = 81.88
+------------------------------
+
+--- Trial 13 ---
+Testing Parameters: [lsp = 0.0, DC = 28, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 165.80
+Recorded Metrics:
+  - Mechanical_Power_Loss: 165.80
+  - CF_Case: 1.14
+  - Max_Piston_Contact_Pressure: 57.34
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 13 = 97.52
+------------------------------
+
+--- Trial 8 ---
+Testing Parameters: [lsp = 0.0, DC = 23, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 143.75
+Recorded Metrics:
+  - Mechanical_Power_Loss: 143.75
+  - CF_Case: 0.67
+  - Max_Piston_Contact_Pressure: 43.35
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 8 = 82.88
+------------------------------
+
+--- Trial 17 ---
+Testing Parameters: [lsp = 0.0, DC = 18, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 136.23
+Recorded Metrics:
+  - Mechanical_Power_Loss: 136.23
+  - CF_Case: 0.33
+  - Max_Piston_Contact_Pressure: 34.60
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 17 = 76.85
+------------------------------
+
+--- Trial 10 ---
+Testing Parameters: [lsp = 0.0, DC = 24, case = 24]
+Simulation completed successfully.
+Mechanical Power Loss: 140.19
+Recorded Metrics:
+  - Mechanical_Power_Loss: 140.19
+  - CF_Case: 2.20
+  - Max_Piston_Contact_Pressure: 41.65
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 10 = 81.06
+------------------------------
+
+--- Trial 19 ---
+Testing Parameters: [lsp = -2.2, DC = 20, case = 25]
+Simulation completed successfully.
+Mechanical Power Loss: 141.35
+Recorded Metrics:
+  - Mechanical_Power_Loss: 141.35
+  - CF_Case: 4.79
+  - Max_Piston_Contact_Pressure: 42.62
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 19 = 82.53
+------------------------------
+
+--- Trial 1 ---
+Testing Parameters: [lsp = 0.0, DC = 19, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 141.49
+Recorded Metrics:
+  - Mechanical_Power_Loss: 141.49
+  - CF_Case: 0.46
+  - Max_Piston_Contact_Pressure: 40.12
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 1 = 80.89
+------------------------------
+
+--- Trial 15 ---
+Testing Parameters: [lsp = -0.3, DC = 19, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 141.08
+Recorded Metrics:
+  - Mechanical_Power_Loss: 141.08
+  - CF_Case: 0.45
+  - Max_Piston_Contact_Pressure: 39.74
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 15 = 80.59
+------------------------------
+
+--- Trial 7 ---
+Testing Parameters: [lsp = 0.0, DC = 25, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 154.15
+Recorded Metrics:
+  - Mechanical_Power_Loss: 154.15
+  - CF_Case: 0.91
+  - Max_Piston_Contact_Pressure: 50.73
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 7 = 89.99
+------------------------------
+
+--- Trial 20 ---
+Testing Parameters: [lsp = 2.7, DC = 20, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 139.00
+Recorded Metrics:
+  - Mechanical_Power_Loss: 139.00
+  - CF_Case: 1.48
+  - Max_Piston_Contact_Pressure: 40.74
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 20 = 80.05
+------------------------------
+
+--- Trial 3 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 26]
+Simulation completed successfully.
+Mechanical Power Loss: 145.20
+Recorded Metrics:
+  - Mechanical_Power_Loss: 145.20
+  - CF_Case: 7.58
+  - Max_Piston_Contact_Pressure: 46.11
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 3 = 86.02
+------------------------------
+
+--- Trial 5 ---
+Testing Parameters: [lsp = 0.0, DC = 23, case = 32]
+Simulation completed successfully.
+Mechanical Power Loss: 135.47
+Recorded Metrics:
+  - Mechanical_Power_Loss: 135.47
+  - CF_Case: 12.35
+  - Max_Piston_Contact_Pressure: 45.95
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 5 = 82.31
+------------------------------
+
+--- Trial 25 ---
+Testing Parameters: [lsp = -1.4, DC = 11, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 103.97
+Recorded Metrics:
+  - Mechanical_Power_Loss: 103.97
+  - CF_Case: 18.94
+  - Max_Piston_Contact_Pressure: 14.21
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 25 = 60.27
+------------------------------
+
+--- Trial 22 ---
+Testing Parameters: [lsp = -9.3, DC = 20, case = 19]
+Simulation completed successfully.
+Mechanical Power Loss: 128.50
+Recorded Metrics:
+  - Mechanical_Power_Loss: 128.50
+  - CF_Case: 47.33
+  - Max_Piston_Contact_Pressure: 46.12
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 22 = 87.61
+------------------------------
+
+--- Trial 23 ---
+Testing Parameters: [lsp = -9.3, DC = 34, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 147.58
+Recorded Metrics:
+  - Mechanical_Power_Loss: 147.58
+  - CF_Case: 70.05
+  - Max_Piston_Contact_Pressure: 63.08
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 23 = 107.07
+------------------------------
+
+--- Trial 26 ---
+Testing Parameters: [lsp = 2.3, DC = 30, case = 14]
+Simulation completed successfully.
+Mechanical Power Loss: 187.65
+Recorded Metrics:
+  - Mechanical_Power_Loss: 187.65
+  - CF_Case: 59.40
+  - Max_Piston_Contact_Pressure: 72.97
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 26 = 126.92
+------------------------------
+
+--- Trial 27 ---
+Testing Parameters: [lsp = -2.4, DC = 17, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 134.74
+Recorded Metrics:
+  - Mechanical_Power_Loss: 134.74
+  - CF_Case: 23.10
+  - Max_Piston_Contact_Pressure: 40.03
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 27 = 83.15
+------------------------------
+
+--- Trial 28 ---
+Testing Parameters: [lsp = -9.3, DC = 20, case = 13]
+Simulation completed successfully.
+Mechanical Power Loss: 198.64
+Recorded Metrics:
+  - Mechanical_Power_Loss: 198.64
+  - CF_Case: 140.93
+  - Max_Piston_Contact_Pressure: 81.34
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 28 = 154.88
+------------------------------
+
+--- Trial 21 ---
+Testing Parameters: [lsp = -9.3, DC = 20, case = 14]
+Simulation completed successfully.
+Mechanical Power Loss: 185.71
+Recorded Metrics:
+  - Mechanical_Power_Loss: 185.71
+  - CF_Case: 130.41
+  - Max_Piston_Contact_Pressure: 78.75
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 21 = 145.15
+------------------------------
+
+--- Trial 29 ---
+Testing Parameters: [lsp = 4.6, DC = 20, case = 17]
+Simulation completed successfully.
+Mechanical Power Loss: 146.43
+Recorded Metrics:
+  - Mechanical_Power_Loss: 146.43
+  - CF_Case: 6.39
+  - Max_Piston_Contact_Pressure: 44.79
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 29 = 86.01
+------------------------------
+
+--- Trial 30 ---
+Testing Parameters: [lsp = -9.3, DC = 22, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 146.11
+Recorded Metrics:
+  - Mechanical_Power_Loss: 146.11
+  - CF_Case: 70.52
+  - Max_Piston_Contact_Pressure: 60.95
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 30 = 105.92
+------------------------------
+
+--- Trial 24 ---
+Testing Parameters: [lsp = -9.3, DC = 24, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 147.93
+Recorded Metrics:
+  - Mechanical_Power_Loss: 147.93
+  - CF_Case: 69.50
+  - Max_Piston_Contact_Pressure: 64.73
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 24 = 107.52
+------------------------------
+
+--- Trial 36 ---
+Testing Parameters: [lsp = 1.8, DC = 16, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 131.95
+Recorded Metrics:
+  - Mechanical_Power_Loss: 131.95
+  - CF_Case: 5.24
+  - Max_Piston_Contact_Pressure: 27.13
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 36 = 74.07
+------------------------------
+
+--- Trial 31 ---
+Testing Parameters: [lsp = -9.3, DC = 15, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 132.80
+Recorded Metrics:
+  - Mechanical_Power_Loss: 132.80
+  - CF_Case: 72.68
+  - Max_Piston_Contact_Pressure: 42.42
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 31 = 95.17
+------------------------------
+
+--- Trial 32 ---
+Testing Parameters: [lsp = -9.3, DC = 5, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 126.49
+Recorded Metrics:
+  - Mechanical_Power_Loss: 126.49
+  - CF_Case: 75.25
+  - Max_Piston_Contact_Pressure: 38.98
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 32 = 91.81
+------------------------------
+
+--- Trial 38 ---
+Testing Parameters: [lsp = 3.4, DC = 20, case = 22]
+Simulation completed successfully.
+Mechanical Power Loss: 139.65
+Recorded Metrics:
+  - Mechanical_Power_Loss: 139.65
+  - CF_Case: 0.47
+  - Max_Piston_Contact_Pressure: 38.65
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 38 = 79.61
+------------------------------
+
+--- Trial 33 ---
+Testing Parameters: [lsp = -0.4, DC = 20, case = 25]
+Simulation completed successfully.
+Mechanical Power Loss: 145.50
+Recorded Metrics:
+  - Mechanical_Power_Loss: 145.50
+  - CF_Case: 2.90
+  - Max_Piston_Contact_Pressure: 43.39
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 33 = 84.32
+------------------------------
+
+--- Trial 35 ---
+Testing Parameters: [lsp = -9.3, DC = 18, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 138.45
+Recorded Metrics:
+  - Mechanical_Power_Loss: 138.45
+  - CF_Case: 71.87
+  - Max_Piston_Contact_Pressure: 51.47
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 35 = 100.06
+------------------------------
+
+--- Trial 37 ---
+Testing Parameters: [lsp = -7.6, DC = 20, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 140.89
+Recorded Metrics:
+  - Mechanical_Power_Loss: 140.89
+  - CF_Case: 56.13
+  - Max_Piston_Contact_Pressure: 57.58
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 37 = 98.87
+------------------------------
+
+--- Trial 34 ---
+Testing Parameters: [lsp = -6.3, DC = 20, case = 27]
+Simulation completed successfully.
+Mechanical Power Loss: 122.87
+Recorded Metrics:
+  - Mechanical_Power_Loss: 122.87
+  - CF_Case: 13.49
+  - Max_Piston_Contact_Pressure: 39.06
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 34 = 74.57
+------------------------------
+
+--- Trial 41 ---
+Testing Parameters: [lsp = -1.4, DC = 22, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 137.81
+Recorded Metrics:
+  - Mechanical_Power_Loss: 137.81
+  - CF_Case: 5.82
+  - Max_Piston_Contact_Pressure: 43.26
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 41 = 81.17
+------------------------------
+
+--- Trial 43 ---
+Testing Parameters: [lsp = 1.8, DC = 11, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 96.91
+Recorded Metrics:
+  - Mechanical_Power_Loss: 96.91
+  - CF_Case: 4.25
+  - Max_Piston_Contact_Pressure: 5.07
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 43 = 50.78
+------------------------------
+
+--- Trial 44 ---
+Testing Parameters: [lsp = -1.4, DC = 11, case = 17]
+Simulation completed successfully.
+Mechanical Power Loss: 116.33
+Recorded Metrics:
+  - Mechanical_Power_Loss: 116.33
+  - CF_Case: 42.83
+  - Max_Piston_Contact_Pressure: 27.08
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 44 = 75.65
+------------------------------
+
+--- Trial 39 ---
+Testing Parameters: [lsp = -9.3, DC = 20, case = 20]
+Simulation completed successfully.
+Mechanical Power Loss: 117.43
+Recorded Metrics:
+  - Mechanical_Power_Loss: 117.43
+  - CF_Case: 22.33
+  - Max_Piston_Contact_Pressure: 32.46
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 39 = 72.41
+------------------------------
+
+--- Trial 40 ---
+Testing Parameters: [lsp = -9.3, DC = 11, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 128.31
+Recorded Metrics:
+  - Mechanical_Power_Loss: 128.31
+  - CF_Case: 73.77
+  - Max_Piston_Contact_Pressure: 38.04
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 40 = 92.11
+------------------------------
+
+--- Trial 42 ---
+Testing Parameters: [lsp = -1.4, DC = 30, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 125.43
+Recorded Metrics:
+  - Mechanical_Power_Loss: 125.43
+  - CF_Case: 1.82
+  - Max_Piston_Contact_Pressure: 39.99
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 42 = 73.17
+------------------------------
+
+--- Trial 47 ---
+Testing Parameters: [lsp = -6.8, DC = 11, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 120.80
+Recorded Metrics:
+  - Mechanical_Power_Loss: 120.80
+  - CF_Case: 54.53
+  - Max_Piston_Contact_Pressure: 30.99
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 47 = 81.78
+------------------------------
+
+--- Trial 48 ---
+Testing Parameters: [lsp = 4.0, DC = 11, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 91.80
+Recorded Metrics:
+  - Mechanical_Power_Loss: 91.80
+  - CF_Case: 0.12
+  - Max_Piston_Contact_Pressure: 0.81
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 48 = 46.13
+------------------------------
+
+--- Trial 49 ---
+Testing Parameters: [lsp = -1.4, DC = 31, case = 18]
+Simulation completed successfully.
+Mechanical Power Loss: 166.32
+Recorded Metrics:
+  - Mechanical_Power_Loss: 166.32
+  - CF_Case: 6.24
+  - Max_Piston_Contact_Pressure: 54.99
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 49 = 98.47
+------------------------------
+
+--- Trial 45 ---
+Testing Parameters: [lsp = -1.4, DC = 11, case = 32]
+Simulation completed successfully.
+Mechanical Power Loss: 110.43
+Recorded Metrics:
+  - Mechanical_Power_Loss: 110.43
+  - CF_Case: 16.98
+  - Max_Piston_Contact_Pressure: 12.04
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 45 = 62.47
+------------------------------
+
+--- Trial 46 ---
+Testing Parameters: [lsp = -1.4, DC = 15, case = 32]
+Simulation completed successfully.
+Mechanical Power Loss: 119.43
+Recorded Metrics:
+  - Mechanical_Power_Loss: 119.43
+  - CF_Case: 14.80
+  - Max_Piston_Contact_Pressure: 23.44
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 46 = 69.28
+------------------------------
+
+============================================================
+FINAL OPTIMIZATION SUMMARY
+============================================================
+
+Top 10 Best Designs Found:
+
+Rank 1:
+  Total Cost: 46.13
+  Parameters: {'lsp': 4.0, 'DC': 11, 'case': 18}
+  Metrics:
+    - Mechanical_Power_Loss: 91.80
+    - CF_Case: 0.12
+    - Max_Piston_Contact_Pressure: 0.81
+    - is_successful: 1.00
+
+Rank 2:
+  Total Cost: 50.78
+  Parameters: {'lsp': 1.8, 'DC': 11, 'case': 18}
+  Metrics:
+    - Mechanical_Power_Loss: 96.91
+    - CF_Case: 4.25
+    - Max_Piston_Contact_Pressure: 5.07
+    - is_successful: 1.00
+
+Rank 3:
+  Total Cost: 60.27
+  Parameters: {'lsp': -1.4, 'DC': 11, 'case': 18}
+  Metrics:
+    - Mechanical_Power_Loss: 103.97
+    - CF_Case: 18.94
+    - Max_Piston_Contact_Pressure: 14.21
+    - is_successful: 1.00
+
+Rank 4:
+  Total Cost: 62.47
+  Parameters: {'lsp': -1.4, 'DC': 11, 'case': 32}
+  Metrics:
+    - Mechanical_Power_Loss: 110.43
+    - CF_Case: 16.98
+    - Max_Piston_Contact_Pressure: 12.04
+    - is_successful: 1.00
+
+Rank 5:
+  Total Cost: 69.28
+  Parameters: {'lsp': -1.4, 'DC': 15, 'case': 32}
+  Metrics:
+    - Mechanical_Power_Loss: 119.43
+    - CF_Case: 14.80
+    - Max_Piston_Contact_Pressure: 23.44
+    - is_successful: 1.00
+
+Rank 6:
+  Total Cost: 72.41
+  Parameters: {'lsp': -9.3, 'DC': 20, 'case': 20}
+  Metrics:
+    - Mechanical_Power_Loss: 117.43
+    - CF_Case: 22.33
+    - Max_Piston_Contact_Pressure: 32.46
+    - is_successful: 1.00
+
+Rank 7:
+  Total Cost: 72.91
+  Parameters: {'lsp': -9.3, 'DC': 20, 'case': 18}
+  Metrics:
+    - Mechanical_Power_Loss: 110.47
+    - CF_Case: 0.72
+    - Max_Piston_Contact_Pressure: 21.36
+    - is_successful: 1.00
+
+Rank 8:
+  Total Cost: 73.17
+  Parameters: {'lsp': -1.4, 'DC': 30, 'case': 18}
+  Metrics:
+    - Mechanical_Power_Loss: 125.43
+    - CF_Case: 1.82
+    - Max_Piston_Contact_Pressure: 39.99
+    - is_successful: 1.00
+
+Rank 9:
+  Total Cost: 74.07
+  Parameters: {'lsp': 1.8, 'DC': 16, 'case': 18}
+  Metrics:
+    - Mechanical_Power_Loss: 131.95
+    - CF_Case: 5.24
+    - Max_Piston_Contact_Pressure: 27.13
+    - is_successful: 1.00
+
+Rank 10:
+  Total Cost: 74.33
+  Parameters: {'lsp': -4.1, 'DC': 20, 'case': 20}
+  Metrics:
+    - Mechanical_Power_Loss: 130.52
+    - CF_Case: 0.44
+    - Max_Piston_Contact_Pressure: 35.86
+    - is_successful: 1.00
+
+Optimization Run Completed.

@@ -1,0 +1,441 @@
+# ==============================================================================
+#                      CASPAR OPTIMIZATION CONFIGURATION
+# ==============================================================================
+#
+# This file drives optimizer_core/main.py.  YAML is read top-to-bottom but
+# the order of keys does not matter to the parser -- only the hierarchy does.
+#
+# HOW TO USE THIS FILE
+# --------------------
+# 1. Pick ONE optimizer in the [OPTIMIZER SELECTION] block below
+#    (hybrid_adaptive OR bayesian, not both).
+# 2. Set your trial budget in [TRIAL BUDGET] -- total_iterations is the
+#    master knob, everything else is supporting.
+# 3. Set the parameter bounds in [SEARCH SPACE] at the bottom.  These are
+#    the physical dials the optimizer will turn.
+# 4. Optional: tune the optimizer-specific knobs in [BAYESIAN TUNING] or
+#    [HYBRID TUNING].  The defaults work for most problems.
+#
+# YAML HINT
+# ---------
+# Everything from '#' to end-of-line is a comment and is ignored.
+# You can leave most of this file at its defaults -- the values that
+# MATTER are:  optimizers.*, total_iterations, num_initial_trials,
+# batch_size, and the search-space bounds.
+#
+# TABLE OF CONTENTS
+# -----------------
+#   [OPTIMIZER SELECTION]   which algorithm runs
+#   [TRIAL BUDGET]          how many trials, in what batches
+#   [OUTPUT FORMATTING]     cosmetic
+#   [RESUMPTION]            warm-start from a previous run
+#   [INITIALIZATION]        how the first N points are chosen
+#   [BAYESIAN STRATEGIES]   switchable BoTorch variants (bayesian only)
+#   [BAYESIAN TUNING]       bayesian_* knobs (active only if bayesian: 1)
+#   [HYBRID TUNING]         hybrid_* knobs (active only if hybrid_adaptive: 1)
+#   [PENALTY COEFFICIENTS]  how failures are penalized
+#   [SEARCH SPACE]          the parameters the optimizer is allowed to vary
+#
+# ==============================================================================
+
+
+# ==============================================================================
+# [OPTIMIZER SELECTION]   -- which algorithm runs
+# ==============================================================================
+#
+# Exactly ONE of these should be 1.  If both are 1, hybrid_adaptive wins
+# (see optimizer_core/optimizers/factory.py).
+#
+#   hybrid_adaptive  : Nevergrad ensemble (CMA, DE, PSO, ...).  Battle-tested
+#                      for the current Caspar code path.  Good default for
+#                      1-8 parameters.  Reads the [HYBRID TUNING] knobs.
+#
+#   bayesian         : Ax/BoTorch GP-based optimizer.  Was originally wired
+#                      to a different metric set -- still functional but
+#                      less battle-tested in the current code path.  Reads
+#                      the [BAYESIAN TUNING] knobs.
+#
+# WHEN TO SWITCH
+#   * 1-8 params, casual use  -> hybrid_adaptive (current)
+#   * >8 params, very smooth objective -> bayesian with qLogNEI
+#   * noisy / discontinuous objective -> hybrid_adaptive (Nevergrad DE is robust)
+#
+# -----------------------------------------------------------------------
+optimization:
+
+  optimizers:
+    hybrid_adaptive: 1     # 1 = use Nevergrad ensemble  
+    bayesian: 0            # 1 = use Ax/BoTorch          
+
+
+# ==============================================================================
+# [TRIAL BUDGET]   -- how many trials, in what batches
+# ==============================================================================
+#
+# total_iterations is the master budget.  Once the optimizer has run that
+# many trials (crashes counted), the run ends.
+#
+# Suggested values (for hybrid_adaptive):
+#     3 params     -> total_iterations = 80-150
+#     5-8 params   -> total_iterations = 200-400
+#     1-2 params   -> total_iterations = 30-80
+#     smoke test   -> total_iterations = 5-15 (current, do not trust the result)
+#
+# The 80/20 rule:  the first 30-50 trials usually find the rough basin;
+# trials 50-200 tighten the optimum.  Beyond 200 the gains are small
+# unless you have 5+ parameters.
+# -----------------------------------------------------------------------
+
+  # --- Setup & Resumption ---
+
+  # SET TO 1 to warm-start this run from a prior log file.  See [RESUMPTION].
+  take_previous_trail: 0
+
+  # The log file to load from when take_previous_trail = 1.
+  # NOTE:  The typo "preivous" is intentional -- the file on disk is
+  #         literally named "preivous.log".  Do not "fix" it.
+  previous_log_file: "preivous.log"
+
+  # --- Batch & scheduling ---
+
+  # 0 = run trials one batch at a time (recommended).
+  # 1 = ask the optimizer for a full batch of points in one call
+  #     (only useful when the simulation is very expensive).
+  batch_search: 0
+
+  # Trials run in parallel per round.  Increase if you have CPU to spare;
+  # the optimizer internally batches up to this many ask() requests.
+  batch_size: 4
+
+  # TOTAL number of trials (crashes + successes).  The single most
+  # important knob in this file.
+  total_iterations: 100
+
+  # Number of space-filling (LHS/Sobol) trials generated BEFORE the
+  # optimizer's smart search begins.  Good rule of thumb:
+  #     num_initial_trials >= 2 * (number of parameters)
+  #     num_initial_trials <= 0.3 * total_iterations
+  num_initial_trials: 30
+
+
+  # Number of best feasible designs to retain in the summary table.
+  # Larger values = wider spread in the final report.
+  keep_top_k: 10
+
+
+# ==============================================================================
+# [OUTPUT FORMATTING]   -- cosmetic, does not affect the search
+# ==============================================================================
+
+  # Decimal places used when printing the objective value to logs and
+  # the JSON output.  Does NOT affect the optimizer's internal precision.
+  objective_rounding_decimals: 4
+
+
+# ==============================================================================
+# [DISTRIBUTED WORKERS]   -- spread trials across multiple drives
+# ==============================================================================
+#
+# Spread trial simulations across copies of Sim_files\ located on different
+# drives.  When this block is absent or `enabled: 0`, the optimizer runs all
+# trials in-process on the local Sim_files (bit-identical to the old behavior).
+#
+# SETUP (one-time, per remote drive):
+#   1. Copy the entire Sim_files\ folder (including IM\ and the T60_..._base\
+#      subfolder) to a target drive (e.g. D:\sim_node_2\Sim_files\).
+#   2. Copy Optimizer\simulation_interface\distributed\worker_sim.py +
+#      Optimizer\optimizer_core\input_generator.py +
+#      Optimizer\optimizer_core\data_extractor.py
+#      into that remote Sim_files\ folder (the worker needs these to run).
+#   3. Add the path to worker_dirs.txt (one path per line).
+#   4. Set `enabled: 1` below.
+#
+# HOW IT WORKS:
+#   * The optimizer (CWD) keeps the search algorithm, GP, history, and the
+#     ask/tell loop.  Nothing changes in the optimizer itself.
+#   * Each trial is dispatched to an IDLE worker (round-robin) which runs
+#     fsti_piston.exe locally on that drive and writes a result JSON.
+#   * A background poller in CWD scans every worker dir every poll_interval
+#     seconds, picks up completed result files, and feeds them back into
+#     the optimizer via the standard `tell()` path.
+#
+# UNC paths recommended over drive letters — drive letters are session-scoped
+# on Windows and may not resolve for services or scheduled tasks.
+# -----------------------------------------------------------------------
+
+distributed:
+
+  # 1 = dispatch trials to remote worker dirs from `worker_dirs.txt`.
+  # 0 = run all trials in-process (legacy behavior).
+  enabled: 0
+
+  # Text file (next to input.txt) listing worker dirs, one path per line.
+  # Lines starting with '#' are comments.  Empty lines are ignored.
+  worker_dirs_file: "worker_dirs.txt"
+
+  # How often the CWD poller scans each worker dir for completed results.
+  # 600s = 10 minutes is a good default; lower for tighter feedback loops,
+  # higher for fewer I/O ops on very large worker fleets.
+  poll_interval_seconds: 600
+
+  # Maximum wall-clock seconds a trial may run before the dispatcher force-
+  # fails it (kills the subprocess + reports is_future_failure=True to the
+  # optimizer).  Matches the existing 12-hour cap in main.py.
+  request_timeout_seconds: 43200
+
+  # A worker dir that fails `os.listdir` for this many seconds is marked
+  # DEAD; the dispatcher stops sending it new trials until it recovers.
+  stale_worker_seconds: 1800
+
+  # Optional: full path to the Python interpreter on the worker machine.
+  # Default = same Python as the CWD optimizer.  Useful when CWD uses a
+  # venv that doesn't exist on the remote drive.
+  python_executable: ""
+
+
+# ==============================================================================
+# [RESUMPTION]   -- warm-starting from a previous run
+# ==============================================================================
+#
+# To continue a previous optimization:
+#   1. Find the most recent optimization_run_<TIMESTAMP>.log file in
+#      the run directory.
+#   2. Copy that filename into previous_log_file below.
+#   3. Set take_previous_trail: 1
+#   4. Re-run.  The first num_initial_trials of historical trials will
+#      be replayed as if they had just been observed.
+#
+# When NOT to use this:
+#   * You changed the parameter bounds.
+#   * You changed the cost function weights.
+#   * You want a clean baseline run.
+# -----------------------------------------------------------------------
+# (take_previous_trail / previous_log_file are inside the optimization: block)
+
+
+# ==============================================================================
+# [INITIALIZATION]   -- how the first N points are generated
+# ==============================================================================
+#
+# 'sobol'  - Sobol quasi-random sequence.  Good for <= 5 parameters.
+# 'lhs'    - Maximin Latin Hypercube.  Better for > 4 parameters.
+#            Generates 50 candidate sets, keeps the one with the largest
+#            minimum pairwise distance -- provably better than Sobol in
+#            high dimensions.
+#
+# For 3-8 parameters, prefer 'lhs' (current).
+# -----------------------------------------------------------------------
+
+  initialization: lhs
+
+  # Default acquisition function.  ONLY used when bayesian: 1.
+  # Other options: qEI, qPI, qUCB, qLogNEI.  qLogNEI is the most robust.
+  acquisition: qLogNEI
+
+
+# ==============================================================================
+# [BAYESIAN STRATEGIES]   -- switchable BoTorch variants (bayesian only)
+# ==============================================================================
+#
+# These toggle alternate Bayesian strategies on top of the standard
+# Ax/BoTorch stack.  Leave both at 0 unless you know what these do.
+#
+#   rough_gp_with_ucb  - Uses a "rough" Matern kernel (shorter lengthscale)
+#                        with UCB acquisition.  Best for objectives with
+#                        fine-scale structure.
+#   saasbo              - Sparse Axis-Aligned Subspace BO.  Best for
+#                        high-dimensional problems (>20 params).
+# -----------------------------------------------------------------------
+
+  bayesian_strategies:
+    rough_gp_with_ucb: 0   # 1 = enable rough-GP+UCB (only if bayesian: 1)
+    saasbo: 0              # 1 = enable SAASBO         (only if bayesian: 1)
+
+
+# ==============================================================================
+# [BAYESIAN TUNING]   -- bayesian_* knobs
+# ==============================================================================
+#
+# ACTIVE ONLY WHEN  bayesian: 1   (currently INERT).
+# All values are safe defaults -- the BO will work if you leave them.
+# -----------------------------------------------------------------------
+
+  # ----- Improvement 2: soft crash penalty -----
+  # A 9999.0 spike dominates the GP log-likelihood; 500.0 keeps the
+  # GP calibrated near crash regions.  Range: 100-1000.  Default OK.
+  bayesian_crash_penalty: 500.0
+
+  # ----- Improvement 3: stagnation / restart triggers -----
+  # Restart the GP if no improvement on best feasible loss for this
+  # many trials.  Should be ~20-30% of total_iterations.
+  bayesian_stagnation_threshold: 30
+
+  # Consecutive crash/infeasible trials that trigger a restart
+  # (the original behavior, now configurable).
+  bayesian_restart_threshold: 8
+
+  # After a restart, give the new acquisition this many trials to
+  # beat the pre-restart best before considering rotation.
+  # Should be ~5-10% of total_iterations.
+  bayesian_post_restart_grace: 20
+
+  # ----- Improvement 4: Maximin LHS on every Nth restart -----
+  # Alternates with Sobol.  Lower = more global jumps.  2-3 is a good range.
+  bayesian_global_lhs_every_n: 2
+
+  # ----- Improvement 5: warm-start on restart -----
+  # Top-K feasible trials injected on restart.  5-10 for 3-8 params.
+  bayesian_warm_start_top_k: 5
+
+  # Plus a random sample of infeasible trials (for boundary learning).
+  bayesian_warm_start_sample_n: 10
+
+  # ----- Improvement 6: acquisition pool + rotation -----
+  # Comma-separated list of Ax acquisition functions to rotate through.
+  # The full pool enables smart rotation -- do not trim unless you know
+  # what each does.  qLogNEI is the most robust default.
+  bayesian_acquisitions: qLogNEI,qEI,qPI,qUCB
+
+  # 'smart' = pick best by score (recommended)
+  # 'sequential' = round-robin
+  # 'off' = no rotation
+  bayesian_rotation_strategy: smart
+
+  # ----- Improvement 7: batch diversification -----
+  # Reject batch trials within this L_inf distance of any already-seen
+  # point (0-1, fraction of parameter range).  Smaller = stricter.
+  # 0.05 is a good default; raise to 0.1 for very high-dim problems.
+  bayesian_min_batch_distance: 0.05
+
+  # ----- Improvement 9: BoTorch transforms -----
+  # These match BoTorch's defaults.  No reason to change.
+  bayesian_output_transform: standardize   # 'standardize'|'none'
+  bayesian_input_warping: true
+
+
+# ==============================================================================
+# [HYBRID TUNING]   -- hybrid_* knobs
+# ==============================================================================
+#
+# ACTIVE ONLY WHEN  hybrid_adaptive: 1   (currently ACTIVE).
+# See optimizer_core/optimizers/hybrid_optimizer.py for the full algorithm.
+# -----------------------------------------------------------------------
+
+  # ----- Algorithm ensemble pool -----
+  # Comma-separated list of Nevergrad meta-heuristics.  Order does NOT
+  # matter; the optimizer rotates by score.  Available algorithms:
+  #
+  #   NGOpt       : meta-heuristic; adapts to problem.  Almost always keep.
+  #   CMA         : continuous, smooth landscapes.  Classic for 3-10 params.
+  #   DE          : robust on noisy / discontinuous landscapes.
+  #   TwoPointsDE : DE variant with broader exploration.
+  #   PSO         : population-based; good for multi-modal landscapes.
+  #   TBPSA       : gradient-free; good for smooth surfaces.
+  #   RandomSearch: pure exploration.  Always keep as a safety net.
+  #
+  # For 3 params: default pool is fine.
+  # For 5-8 params: keep the default, optionally add TBPSA.
+  hybrid_algorithm: NGOpt,CMA,DE,PSO,TwoPointsDE,RandomSearch
+
+  # ----- Stagnation & restart -----
+  # Restart the search if no improvement on best loss for this many
+  # trials.  Should be ~25-30% of total_iterations.
+  #     total_iterations =  50  ->  hybrid_stagnation_threshold = 15-20
+  #     total_iterations = 100  ->  hybrid_stagnation_threshold = 25-30
+  #     total_iterations = 200  ->  hybrid_stagnation_threshold = 50-60
+  #     total_iterations = 500  ->  hybrid_stagnation_threshold = 100-150
+  #
+  # For 5-8 params, use the LOWER end (more aggressive restart) because
+  # higher-dim landscapes have more local optima to escape from.
+  hybrid_stagnation_threshold: 80
+
+  # After a restart, the new algorithm gets this many trials to beat
+  # the pre-restart best before another restart can fire.
+  # Should be ~5-10% of total_iterations, and SMALLER than
+  # hybrid_stagnation_threshold (otherwise the post-restart grace eats
+  # the entire stagnation window).
+  hybrid_post_restart_grace: 30
+
+  # ----- Global LHS injection on restart -----
+  # Every Nth restart uses GLOBAL LHS (samples across the whole box)
+  # instead of LOCAL LHS (samples around the current best).  This is
+  # the "global jump" that finds distant basins.
+  #     1 = every restart is global (high diversity, slow convergence)
+  #     3-5 = default; mostly local, occasionally global
+  #     10+ = rare global jumps; can get stuck in a local basin
+  #
+  # For 5-8 params, drop to 2 (need global jumps more often).
+  hybrid_global_lhs_every_n: 3
+
+  # How many LHS samples to inject at each restart.  Each one is
+  # "wasted" relative to a smartly-chosen point, so don't go too high.
+  #     3 params   -> 5 is fine
+  #     5-8 params -> 8-10 (LHS burst must cover larger space)
+  hybrid_n_lhs_samples: 5
+
+  # How many jittered copies of the current best to inject at each
+  # restart.  This is the "exploitation" side of the restart.
+  #     9-12 is a sensible range; 15+ tends to over-exploit.
+  hybrid_n_jitter_samples: 9
+
+
+# ==============================================================================
+# [PENALTY COEFFICIENTS]   -- how failures are penalized
+# ==============================================================================
+#
+# The AugmentedLagrangian penalty in cost_function.py reads these.
+# Only penalty_linear currently does anything (see notes below).
+# -----------------------------------------------------------------------
+constraints:
+
+  # --- NO-OP in the current code path ---
+  # There is no quadratic penalty term in cost_function.py.  This value
+  # is read but unused.  Kept for backward compatibility.  IGNORE.
+  penalty_quadratic: 10.0
+
+  # --- ACTIVE: scales the failure penalty ---
+  # The failure penalty added when is_successful = 0 is:
+  #     failure_penalty = penalty_linear * 10.0 * (1 - is_successful)
+  #                    = 1000.0 * (1 - is_successful)  at the default
+  #
+  # Effect of changing:
+  #     10-30   : Soft -- failed trials barely worse than good ones.
+  #               The optimizer will "accept" crashes to explore more.
+  #     100     : Default -- strong push away from failures.
+  #     500-1000: Hard wall -- the optimizer will do almost anything
+  #               to avoid a failure.
+  #
+  # Note: the row-count safety net adds a flat 10000.0 regardless of
+  # this value, and the revolutions safety net multiplies total loss
+  # by (1.0 + 0.10 * missed_revs).  These are not affected here.
+  penalty_linear: 100.0
+
+
+# ==============================================================================
+# [SEARCH SPACE]   -- the parameters the optimizer is allowed to vary
+# ==============================================================================
+#
+# Each entry is (min, max).  The optimizer explores this box.
+#
+# Currently 3 parameters: lsp, DC, case.
+#
+# GUIDELINES FOR BOUNDS
+#   * Widen  if the best design lands at a boundary (the optimum is
+#     probably outside the box).
+#   * Narrow if you know the parameter is physically limited to a
+#     smaller range (the optimizer will use trials more efficiently).
+#   * Don't  change if the best design is well inside the box and
+#     `loss` is still improving at the end -- you ran out of
+#     iterations, not space.
+#
+# FOR 5-8 PARAMETERS:  see the recipes in the discussion you had with
+# Claude.  The short version:
+#   * bump num_initial_trials to 25-40
+#   * drop hybrid_stagnation_threshold to 30-50
+#   * drop hybrid_global_lhs_every_n to 2
+#   * bump total_iterations to 200-400
+# -----------------------------------------------------------------------
+
+lsp  = (-20.0, 20.0)   # Liner spring position (mm)       -- continuous
+DC   = (1, 40)         # Damping coefficient              -- continuous
+case = (1, 40)         # Case stiffness (or similar)      -- continuous
