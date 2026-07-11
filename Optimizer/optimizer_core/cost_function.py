@@ -12,8 +12,8 @@ from typing import Dict, Any, Optional
 # kept as a no-op default (no quadratic term is currently used in the
 # Caspar penalty formulation).
 # ----------------------------------------------------------------------------
-DEFAULT_PENALTY_QUADRATIC: float = 10.0
-DEFAULT_PENALTY_LINEAR:    float = 100.0
+DEFAULT_PENALTY_QUADRATIC: float = 1
+DEFAULT_PENALTY_LINEAR:    float = 1
 
 
 def _penalty_coefficients(config: Dict[str, Any]) -> Dict[str, float]:
@@ -33,36 +33,33 @@ def calculate_loss(metrics: Dict[str, Any], config: Dict[str, Any]) -> Dict[str,
     """
     Calculates the penalty function combining objectives and constraints.
 
-    Penalty coefficients are read from ``config['constraints']`` under the
-    keys ``penalty_quadratic`` (default 10.0) and ``penalty_linear``
-    (default 100.0).  These drive the simulation-failure penalty:
-
-        failure penalty      = penalty_linear * 10.0 * v_succ
-
-    The piston-row-count hard penalty (10000) and the revolution
-    multiplier (1.0 + 0.10 * missed) are Caspar-specific safety nets
-    and are kept UNCHANGED.
+    The wear depth is penalized if it exceeds 5.0 before being normalized.
+    The revolution multiplier (1.0 + 0.10 * missed) is a Caspar-specific safety net
+    and is kept UNCHANGED.
     """
     base = 0.0
-    if metrics.get('Mechanical_Power_Loss') is not None:
-        base += 0.50 * metrics['Mechanical_Power_Loss']
-    if metrics.get('CF_Case') is not None:
-        base += 0.25 * metrics['CF_Case']
-    if metrics.get('Max_Piston_Contact_Pressure') is not None:
-        base += 0.25 * metrics['Max_Piston_Contact_Pressure']
+    
+    total_powerloss = metrics.get('Total_powerloss')
+    wear_depth = metrics.get('Wear_depth')
+    
+    # Baseline Normalization (divide by 1 for now)
+    norm_powerloss = (total_powerloss / 1.0) if total_powerloss is not None else None
+    
+    if norm_powerloss is not None:
+        base += 0.50 * norm_powerloss
+    if wear_depth is not None:
+        limit = 5.0
+        if wear_depth > limit:
+            excess = wear_depth - limit
+            penalized_wear = wear_depth + excess
+        else:
+            penalized_wear = wear_depth
+            
+        norm_wear = penalized_wear / 1.0
+        base += 0.50 * norm_wear
 
     coefs = _penalty_coefficients(config)
     penalty = 0.0
-
-    is_successful = metrics.get('is_successful', 1.0)
-    v_succ = max(0.0, 1.0 - float(is_successful))
-    if v_succ > 0:
-        penalty += coefs['penalty_linear'] * 10.0 * v_succ
-
-    # Piston Row Count Penalty  (Caspar-specific safety net - unchanged)
-    row_count = metrics.get('Piston_Txt_Row_Count', 360)
-    if row_count < 360:
-        penalty += 10000.0
 
     total_loss = base + penalty
 
@@ -112,7 +109,7 @@ def get_raw_metrics(metrics: Dict[str, Any], parameters: Optional[Dict[str, Any]
         if v is not None:
             raw_results[k] = float(v)
 
-    if metrics.get('Mechanical_Power_Loss') is None:
+    if metrics.get('Total_powerloss') is None or metrics.get('Wear_depth') is None:
         raw_results["is_crash"] = True
         return raw_results
     else:

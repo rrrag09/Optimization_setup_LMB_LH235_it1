@@ -157,9 +157,8 @@ def _canned_success_metrics() -> dict:
     output so downstream cost-function code paths behave identically.
     """
     return {
-        "Mechanical_Power_Loss": 100.0,
-        "CF_Case": 1.0,
-        "Max_Piston_Contact_Pressure": 200.0,
+        "Total_powerloss": 100.0,
+        "Wear_depth": 1.0,
         "Target_Revolutions": 5,
         "Completed_Revolutions": 5,
         "Piston_Txt_Row_Count": 360,

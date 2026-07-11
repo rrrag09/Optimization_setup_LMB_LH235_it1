@@ -27,7 +27,7 @@ class DetailedLogger:
     def _write_txt(self, trial_index: int, parameters: Dict[str, Any], power_loss: Any, total_loss: Any, status: str):
         if not self.txt_header_written and parameters:
             self.param_keys = list(parameters.keys())
-            headers = ["Trial"] + self.param_keys + ["Mechanical_Power_Loss", "Total_Loss", "Status"]
+            headers = ["Trial"] + self.param_keys + ["Total_powerloss", "Total_Loss", "Status"]
             self.txt_file.write("\t".join(headers) + "\n")
             self.txt_header_written = True
 
@@ -76,7 +76,7 @@ class DetailedLogger:
         self._write("")
 
     def log_step(self, trial_index: int, parameters: Dict[str, Any], metrics: Dict[str, float], breakdown: Dict[str, Any], total_loss: float):
-        self._write_txt(trial_index, parameters, metrics.get("Mechanical_Power_Loss", "N/A"), total_loss, "Success")
+        self._write_txt(trial_index, parameters, metrics.get("Total_powerloss", "N/A"), total_loss, "Success")
         self._write(f"--- Trial {trial_index} ---")
 
         # Parameters
@@ -85,10 +85,10 @@ class DetailedLogger:
 
         # Status
         self._write("Simulation completed successfully.")
-        if "Mechanical_Power_Loss" in metrics:
-            mass_val = metrics["Mechanical_Power_Loss"]
+        if "Total_powerloss" in metrics:
+            mass_val = metrics["Total_powerloss"]
             mass_str = f"{mass_val:.2f}" if isinstance(mass_val, (float, int)) else str(mass_val)
-            self._write(f"Mechanical Power Loss: {mass_str}")
+            self._write(f"Total Power Loss: {mass_str}")
 
         # Metrics (formerly Breakdown)
         self._write("Recorded Metrics:")
@@ -109,7 +109,7 @@ class DetailedLogger:
         status_message = f"Failed: {error_message}"
         final_loss = loss if loss is not None else 9999.0 # Default to 9999.0 for logging
         
-        self._write_txt(trial_index, parameters, metrics.get("Mechanical_Power_Loss", "N/A"), final_loss, status_message)
+        self._write_txt(trial_index, parameters, metrics.get("Total_powerloss", "N/A"), final_loss, status_message)
         
         self._write(f"--- Trial {trial_index} ---")
         param_str = ", ".join([f"{k} = {v}" for k, v in parameters.items()])
@@ -144,7 +144,7 @@ class DetailedLogger:
             self._write(f"  Metrics:")
             
             # Print raw metrics
-            for metric in ["Mechanical_Power_Loss", "CF_Case", "Max_Piston_Contact_Pressure", "is_successful"]:
+            for metric in ["Total_powerloss", "Wear_depth", "is_successful"]:
                 if metric in metrics:
                     raw_val = metrics[metric]
                     raw_str = f"{raw_val:.2f}" if isinstance(raw_val, (float, int)) else str(raw_val)

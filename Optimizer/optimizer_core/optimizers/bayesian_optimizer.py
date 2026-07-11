@@ -95,9 +95,8 @@ logger = logging.getLogger(__name__)
 # mirror ``cost_function.py::calculate_loss``.  They are kept here as
 # module-level constants so they are visible and can be tuned.
 _CASPAR_OBJECTIVE_WEIGHTS: Dict[str, float] = {
-    "Mechanical_Power_Loss":        0.50,
-    "CF_Case":                       0.25,
-    "Max_Piston_Contact_Pressure":   0.25,
+    "Total_powerloss": 0.50,
+    "Wear_depth": 0.50,
 }
 
 # ``is_successful`` is a binary flag derived from Caspar safety nets
@@ -110,7 +109,7 @@ def _compute_total_mass_from_components(
     raw_metrics: Dict[str, Any],
     weights: Dict[str, float] = _CASPAR_OBJECTIVE_WEIGHTS,
 ) -> Optional[float]:
-    """Return ``0.5*MPL + 0.25*CF + 0.25*MPCP`` if all components are present.
+    """Return ``0.5*Total_powerloss + 0.5*Wear_depth`` if all components are present.
 
     Returns ``None`` if any component is missing or non-numeric.
     """
@@ -132,8 +131,8 @@ class BayesianOptimizerStrategy(BaseOptimizer):
 
     Capabilities
     ------------
-    * Single-objective (Total_Mass = weighted sum of Mechanical_Power_Loss,
-      CF_Case, Max_Piston_Contact_Pressure).  Feasibility is tracked
+    * Single-objective (Total_Mass = weighted sum of Total_powerloss,
+      Wear_depth).  Feasibility is tracked
       via the ``is_successful`` safety flag (row count, revolution
       count) -- no explicit outcome constraint is imposed.
     * Acquisition pool with smart rotation (qLogNEI, qEI, qPI, qUCB).
@@ -394,9 +393,8 @@ class BayesianOptimizerStrategy(BaseOptimizer):
         tracking_metrics = [
             "Total_Mass",
             "is_successful",
-            "Mechanical_Power_Loss",
-            "CF_Case",
-            "Max_Piston_Contact_Pressure",
+            "Total_powerloss",
+            "Wear_depth",
         ]
 
         try:

@@ -125,7 +125,7 @@ def test_worker_dry_run(tmp: Path) -> None:
     assert out["result"]["trial_id"] == 101, out
     assert out["result"]["status"] == "ok", out
     metrics = out["result"]["raw_metrics"]
-    for key in ("Mechanical_Power_Loss", "CF_Case", "Max_Piston_Contact_Pressure"):
+    for key in ("Total_powerloss", "Wear_depth"):
         assert key in metrics, f"missing key {key} in {metrics}"
         assert metrics[key] is not None, f"key {key} is None"
     assert out["returncode"] == 0, f"non-zero exit: {out['returncode']}"
@@ -184,9 +184,8 @@ def test_dispatcher_poller_round_trip(tmp: Path) -> None:
             "trial_id": trial_id,
             "status": "ok",
             "raw_metrics": {
-                "Mechanical_Power_Loss": 100.0,
-                "CF_Case": 1.0,
-                "Max_Piston_Contact_Pressure": 200.0,
+                "Total_powerloss": 100.0,
+                "Wear_depth": 1.0,
                 "Target_Revolutions": 5,
                 "Completed_Revolutions": 5,
                 "Piston_Txt_Row_Count": 360,
@@ -348,9 +347,8 @@ def test_distributed_main_loop_synchronous(tmp: Path) -> None:
                 "trial_id": trial_id,
                 "status": "ok",
                 "raw_metrics": {
-                    "Mechanical_Power_Loss": 50.0 + trial_id,
-                    "CF_Case": 0.5,
-                    "Max_Piston_Contact_Pressure": 150.0,
+                    "Total_powerloss": 50.0 + trial_id,
+                    "Wear_depth": 0.5,
                     "Target_Revolutions": 5,
                     "Completed_Revolutions": 5,
                     "Piston_Txt_Row_Count": 360,

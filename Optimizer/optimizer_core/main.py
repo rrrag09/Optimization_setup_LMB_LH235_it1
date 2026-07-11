@@ -188,9 +188,8 @@ def load_config() -> Dict[str, Any]:
 CONFIG = load_config()
 
 WEIGHTS = CONFIG.get('weights', {
-    "Mechanical_Power_Loss":        0.50,
-    "CF_Case":                       0.25,
-    "Max_Piston_Contact_Pressure":   0.25,
+    "Total_powerloss": 0.50,
+    "Wear_depth": 0.50,
 })
 
 def evaluate_trial(parameterization: Dict[str, Any], trial_index: int) -> Dict[str, Any]:
@@ -254,7 +253,7 @@ def evaluate_trial(parameterization: Dict[str, Any], trial_index: int) -> Dict[s
     except Exception as e:
         logger.error(f"Trial {trial_index} unexpected error: {e}")
         return {
-            "raw_metrics": {"Mechanical_Power_Loss": 9999.0, "CF_Case": 9999.0, "Max_Piston_Contact_Pressure": 9999.0, "is_successful": 0.0},
+            "raw_metrics": {"Total_powerloss": 9999.0, "Wear_depth": 9999.0, "is_successful": 0.0},
             "parameters": parameterization, "trial_index": trial_index, "status": "failed", "loss": 9999.0, "error": str(e),
             "is_future_failure": True,
         }
@@ -279,9 +278,8 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
                 # If a row is missing a key, omit it -- the cost function
                 # already handles ``None`` inputs by skipping the term.
                 metrics: Dict[str, float] = {}
-                for key in ('Mechanical_Power_Loss',
-                            'CF_Case',
-                            'Max_Piston_Contact_Pressure'):
+                for key in ('Total_powerloss',
+                            'Wear_depth'):
                     v = row.get(key)
                     if v is not None and not pd.isna(v):
                         metrics[key] = float(v)
@@ -292,7 +290,7 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
             except (OverflowError, ValueError, RuntimeWarning):
                 # Crash trials have extreme values (9999) that overflow sigmoid
                 # Use the primary objective as fallback if reasonable, else a large penalty
-                mpl = float(row.get('Mechanical_Power_Loss', 9999.0)) if row.get('Mechanical_Power_Loss') is not None else 9999.0
+                mpl = float(row.get('Total_powerloss', 9999.0)) if row.get('Total_powerloss') is not None else 9999.0
                 loss = min(mpl, 9999.0)
             losses.append(loss)
         df = df.copy()
@@ -319,7 +317,7 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     raw_params = [col for col in df.columns if col not in ignore_cols]
     
     # Ensure metrics are always plotted at the very bottom
-    metrics_to_bottom = [m for m in ['Mechanical_Power_Loss', 'CF_Case', 'Max_Piston_Contact_Pressure'] if m in raw_params]
+    metrics_to_bottom = [m for m in ['Total_powerloss', 'Wear_depth'] if m in raw_params]
     params = [p for p in raw_params if p not in metrics_to_bottom] + metrics_to_bottom
 
     num_subplots = 1 + len(params)
@@ -381,9 +379,8 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     for i, param in enumerate(params):
         ax = axes[i + 1]
         param_vals = df[param].tolist()
-        is_metric = param in ('Mechanical_Power_Loss',
-                              'CF_Case',
-                              'Max_Piston_Contact_Pressure')
+        is_metric = param in ('Total_powerloss',
+                              'Wear_depth')
         
         valid_vals = []
         for pv, c in zip(param_vals, is_crash):
@@ -564,6 +561,9 @@ signal.signal(signal.SIGINT, _signal_handler)
 signal.signal(signal.SIGTERM, _signal_handler)
 atexit.register(_emergency_save)
 
+_DISTRIBUTED_QUEUE = queue.Queue()
+_global_max_valid_loss = 100.0
+
 
 # ---------------------------------------------------------------------------
 # Distributed-worker main loop
@@ -594,9 +594,8 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
     pending_asks: Dict[int, dict] = {}        # trial_id -> parameters
     pending_dispatches: Dict[int, Tuple[Any, dict]] = {}  # trial_id -> (DispatchHandle, parameters)
     failed_metrics = {
-        "Mechanical_Power_Loss": 9999.0,
-        "CF_Case": 9999.0,
-        "Max_Piston_Contact_Pressure": 9999.0,
+        "Total_powerloss": 9999.0,
+        "Wear_depth": 9999.0,
         "is_successful": 0.0,
     }
     last_plot_at = 0  # completed-trial count when we last updated the PNG
@@ -640,6 +639,17 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
                     loss = float(round(loss, int(obj_decimals)))
                 except (ValueError, TypeError):
                     pass
+
+            global _global_max_valid_loss
+            if is_future_failure or raw_metrics.get("is_crash", False):
+                is_future_failure = True
+                status = "failed"
+                loss = _global_max_valid_loss * max(1, trial_id)
+                raw_metrics['Total_powerloss'] = loss
+                raw_metrics['Wear_depth'] = 0.0
+                raw_metrics['is_successful'] = 0.0
+            else:
+                _global_max_valid_loss = max(_global_max_valid_loss, loss)
 
             _consume_trial_result(
                 trial_index=trial_id,
@@ -824,9 +834,8 @@ def main() -> None:
 
                     if is_crash:
                         raw_metrics = {
-                            "Mechanical_Power_Loss": 9999.0,
-                            "CF_Case": 9999.0,
-                            "Max_Piston_Contact_Pressure": 9999.0,
+                            "Total_powerloss": 9999.0,
+                            "Wear_depth": 9999.0,
                             "is_successful": 0.0,
                             "is_crash": 1.0,
                         }
@@ -847,19 +856,9 @@ def main() -> None:
                     # names first, fall back to the legacy ones.
                     mass_line = next(
                         (l for l in lines
-                         if l.startswith("- Mechanical_Power_Loss:")
+                         if l.startswith("- Total_powerloss:")
+                         or l.startswith("- Mechanical_Power_Loss:")
                          or l.startswith("- Total_Mass:")),
-                        None,
-                    )
-                    fs_line = next(
-                        (l for l in lines
-                         if l.startswith("- Factor_of_Safety:")),
-                        None,
-                    )
-                    disp_line = next(
-                        (l for l in lines
-                         if l.startswith("- Max_Disp:")
-                         or l.startswith("- Max_Piston_Contact_Pressure:")),
                         None,
                     )
                     succ_line = next(
@@ -867,48 +866,26 @@ def main() -> None:
                          if l.startswith("- is_successful:")),
                         None,
                     )
-                    cf_case_line = next(
+                    wear_line = next(
                         (l for l in lines
-                         if l.startswith("- CF_Case:")),
+                         if l.startswith("- Wear_depth:")),
                         None,
                     )
 
                     if not mass_line: continue
 
-                    # Use the actual mass-like metric; downstream
-                    # ``warm_start_from_history`` only uses ``loss`` /
-                    # ``is_successful`` / ``is_crash`` for seeding the
-                    # optimizer, so the metric field name here only
-                    # matters for the ``raw_metrics`` we keep around
-                    # for the summary table.
                     mass_key = (
-                        "Mechanical_Power_Loss"
-                        if "- Mechanical_Power_Loss:" in mass_line
-                        else "Total_Mass"
+                        "Total_powerloss"
+                        if "- Total_powerloss:" in mass_line
+                        else "Mechanical_Power_Loss"
                     )
                     raw_metrics = {
                         mass_key: float(mass_line.split(":")[1]),
                         "is_successful": float(succ_line.split(":")[1]) if succ_line else 0.0,
                         "is_crash": 0.0,
                     }
-                    if cf_case_line is not None:
-                        raw_metrics["CF_Case"] = float(
-                            cf_case_line.split(":")[1])
-                    if disp_line is not None:
-                        # Map both legacy ``Max_Disp`` and current
-                        # ``Max_Piston_Contact_Pressure`` to the current
-                        # name so downstream plotting sees a single,
-                        # consistent key.
-                        raw_metrics["Max_Piston_Contact_Pressure"] = float(
-                            disp_line.split(":")[1])
-                    if fs_line is not None:
-                        # Legacy ``Factor_of_Safety`` is NOT part of the
-                        # current objective; keep it in raw_metrics only
-                        # if the source log actually has it.  Do NOT
-                        # inject a default of 0.0 -- that would make the
-                        # PNG plot a dead constant line at y=0.
-                        raw_metrics["Factor_of_Safety"] = float(
-                            fs_line.split(":")[1])
+                    if wear_line is not None:
+                        raw_metrics["Wear_depth"] = float(wear_line.split(":")[1])
 
                     loss_line = next(
                         (l for l in lines
@@ -990,30 +967,43 @@ def main() -> None:
                 futures.append(executor.submit(evaluate_trial, parameters, trial_index))
                 trial_indices.append(trial_index)
 
+            batch_results = []
             for future, trial_index in zip(futures, trial_indices):
                 try:
                     result = future.result(timeout=43200)  # 12 hours timeout per trial
-                    _consume_trial_result(
-                        trial_index=trial_index,
-                        parameters=result['parameters'],
-                        raw_metrics=result['raw_metrics'],
-                        loss=result['loss'],
-                        status=result['status'],
-                        error_msg=result.get('error'),
-                        is_future_failure=result.get('is_future_failure', False),
-                    )
+                    batch_results.append(result)
                 except Exception as e:
-                    fail_metrics = {"Mechanical_Power_Loss": 9999.0, "CF_Case": 9999.0,
-                                    "Max_Piston_Contact_Pressure": 9999.0, "is_successful": 0.0}
-                    _consume_trial_result(
-                        trial_index=trial_index,
-                        parameters={},
-                        raw_metrics=fail_metrics,
-                        loss=9999.0,
-                        status="failed",
-                        error_msg=str(e),
-                        is_future_failure=True,
-                    )
+                    fail_metrics = {"Total_powerloss": 9999.0, "Wear_depth": 9999.0, "is_successful": 0.0}
+                    batch_results.append({
+                        "trial_index": trial_index,
+                        "parameters": {},
+                        "raw_metrics": fail_metrics,
+                        "loss": 9999.0,
+                        "status": "failed",
+                        "error": str(e),
+                        "is_future_failure": True,
+                    })
+
+            global _global_max_valid_loss
+            valid_losses = [r["loss"] for r in batch_results if not r.get("is_future_failure") and r.get("loss") is not None]
+            if valid_losses:
+                _global_max_valid_loss = max(_global_max_valid_loss, max(valid_losses))
+            
+            for result in batch_results:
+                if result.get("is_future_failure"):
+                    result["loss"] = _global_max_valid_loss * max(1, result["trial_index"])
+                    result["raw_metrics"]["Total_powerloss"] = result["loss"]
+                    result["raw_metrics"]["Wear_depth"] = 0.0
+
+                _consume_trial_result(
+                    trial_index=result["trial_index"],
+                    parameters=result["parameters"],
+                    raw_metrics=result["raw_metrics"],
+                    loss=result["loss"],
+                    status=result["status"],
+                    error_msg=result.get("error"),
+                    is_future_failure=result.get("is_future_failure", False),
+                )
 
         # Update PNG after every batch
         plot_optimization_history(optimizer.get_results(), CONFIG.get('constraints', {}))

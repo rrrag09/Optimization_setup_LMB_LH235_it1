@@ -55,9 +55,8 @@ def main():
 
     CONFIG = load_config()
     WEIGHTS = CONFIG.get('weights', {
-        "Mechanical_Power_Loss":        0.50,
-        "CF_Case":                       0.25,
-        "Max_Piston_Contact_Pressure":   0.25,
+        "Total_powerloss": 0.50,
+        "Wear_depth": 0.50,
     })
     
     search_space = CONFIG.get('search_space', {})

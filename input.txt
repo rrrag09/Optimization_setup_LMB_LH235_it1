@@ -1,4 +1,4 @@
-﻿# ==============================================================================
+# ==============================================================================
 #                      CASPAR OPTIMIZATION CONFIGURATION
 # ==============================================================================
 #
@@ -386,7 +386,7 @@ distributed:
 # ==============================================================================
 #
 # The AugmentedLagrangian penalty in cost_function.py reads these.
-# Only penalty_linear currently does anything (see notes below).
+# BOTH ARE NO-OPS in the current code path.
 # -----------------------------------------------------------------------
 constraints:
 
@@ -395,21 +395,10 @@ constraints:
   # is read but unused.  Kept for backward compatibility.  IGNORE.
   penalty_quadratic: 10.0
 
-  # --- ACTIVE: scales the failure penalty ---
-  # The failure penalty added when is_successful = 0 is:
-  #     failure_penalty = penalty_linear * 10.0 * (1 - is_successful)
-  #                    = 1000.0 * (1 - is_successful)  at the default
-  #
-  # Effect of changing:
-  #     10-30   : Soft -- failed trials barely worse than good ones.
-  #               The optimizer will "accept" crashes to explore more.
-  #     100     : Default -- strong push away from failures.
-  #     500-1000: Hard wall -- the optimizer will do almost anything
-  #               to avoid a failure.
-  #
-  # Note: the row-count safety net adds a flat 10000.0 regardless of
-  # this value, and the revolutions safety net multiplies total loss
-  # by (1.0 + 0.10 * missed_revs).  These are not affected here.
+  # --- NO-OP in the current code path ---
+  # The failure penalty added when is_successful = 0 has been removed,
+  # as well as the row count penalty. These are kept for backward
+  # compatibility with old files. IGNORE.
   penalty_linear: 100.0
 
 

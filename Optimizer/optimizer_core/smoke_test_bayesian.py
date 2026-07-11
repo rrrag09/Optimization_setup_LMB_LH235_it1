@@ -4,9 +4,8 @@ Smoke test for the Caspar-aware BayesianOptimizerStrategy (9 improvements).
 Verifies each of the 9 improvements end-to-end on a synthetic 2-D
 problem with the Caspar metric set:
 
-    objective    = 0.5 * Mechanical_Power_Loss
-                 + 0.25 * CF_Case
-                 + 0.25 * Max_Piston_Contact_Pressure
+    objective    = 0.5 * Total_powerloss
+                 + 0.5 * Wear_depth
     feasibility  = is_successful  (derived from crash / safety nets)
 
 The synthetic landscape has two basins:
@@ -102,24 +101,20 @@ def synthetic_metrics(params):
 
     if d_good < 5:
         # Good basin
-        mpl = 2.0 + 0.1 * d_good
-        cf = 1.5 + 0.05 * d_good
-        mpcp = 4.0 + 0.1 * d_good
+        tpl = 2.0 + 0.1 * d_good
+        wd = 1.5 + 0.05 * d_good
     elif d_bad < 5:
         # Bad basin (high base metric)
-        mpl = 8.0 + 0.1 * d_bad
-        cf = 6.0 + 0.05 * d_bad
-        mpcp = 12.0 + 0.1 * d_bad
+        tpl = 8.0 + 0.1 * d_bad
+        wd = 6.0 + 0.05 * d_bad
     else:
         # Mid-region
-        mpl = 5.0 + 0.1 * (d_good + d_bad) / 2
-        cf = 3.0 + 0.05 * (d_good + d_bad) / 2
-        mpcp = 7.0 + 0.1 * (d_good + d_bad) / 2
+        tpl = 5.0 + 0.1 * (d_good + d_bad) / 2
+        wd = 3.0 + 0.05 * (d_good + d_bad) / 2
 
     return {
-        'Mechanical_Power_Loss': mpl,
-        'CF_Case': cf,
-        'Max_Piston_Contact_Pressure': mpcp,
+        'Total_powerloss': tpl,
+        'Wear_depth': wd,
         'is_successful': 1.0,
         'is_crash': False,
     }
@@ -129,9 +124,21 @@ def compute_loss(raw_metrics):
     """Mirror cost_function.py base + penalty, but minimal."""
     if raw_metrics.get('is_crash'):
         return 500.0
-    base = (0.5 * raw_metrics.get('Mechanical_Power_Loss', 0) +
-            0.25 * raw_metrics.get('CF_Case', 0) +
-            0.25 * raw_metrics.get('Max_Piston_Contact_Pressure', 0))
+    
+    total_powerloss = raw_metrics.get('Total_powerloss', 0)
+    wear_depth = raw_metrics.get('Wear_depth', 0)
+    
+    norm_powerloss = total_powerloss / 1.0
+    
+    if wear_depth > 5.0:
+        excess = wear_depth - 5.0
+        penalized_wear = wear_depth + excess
+    else:
+        penalized_wear = wear_depth
+        
+    norm_wear = penalized_wear / 1.0
+    
+    base = 0.5 * norm_powerloss + 0.5 * norm_wear
     return base
 
 
@@ -141,20 +148,19 @@ def compute_loss(raw_metrics):
 def test_improvement_1_raw_components():
     print("--- TEST 1: Total_Mass from raw components (not raw_loss) ---")
     raw = {
-        'Mechanical_Power_Loss': 2.0,
-        'CF_Case': 1.5,
-        'Max_Piston_Contact_Pressure': 4.0,
+        'Total_powerloss': 2.0,
+        'Wear_depth': 1.0,
         'is_successful': 1.0,
     }
     total = _compute_total_mass_from_components(raw)
-    # 0.5*2.0 + 0.25*1.5 + 0.25*4.0 = 1.0 + 0.375 + 1.0 = 2.375
-    expected = 0.5 * 2.0 + 0.25 * 1.5 + 0.25 * 4.0
+    # 0.5*2.0 + 0.5*1.0 = 1.0 + 0.5 = 1.5
+    expected = 0.5 * 2.0 + 0.5 * 1.0
     print(f"    Total_Mass={total:.4f}, expected={expected:.4f}")
     assert abs(total - expected) < 1e-9, f"Total_Mass mismatch: {total} != {expected}"
     # Test with missing component -> None
-    raw_missing = {'Mechanical_Power_Loss': 2.0, 'CF_Case': 1.5}
+    raw_missing = {'Other_metric': 2.0}
     assert _compute_total_mass_from_components(raw_missing) is None
-    print("    PASS: Total_Mass = 0.5*MPL + 0.25*CF + 0.25*MPCP, None on missing")
+    print("    PASS: Total_Mass = 0.5*Total_powerloss + 0.5*Wear_depth, None on missing")
     return True
 
 
@@ -224,9 +230,8 @@ def test_improvement_5_warm_start():
         opt.results_history.append({
             'parameters': {'lsp': float(i), 'DC': float(i)},
             'raw_metrics': {
-                'Mechanical_Power_Loss': float(i),
-                'CF_Case': float(i),
-                'Max_Piston_Contact_Pressure': float(i),
+                'Total_powerloss': float(i),
+                'Wear_depth': float(i),
                 'is_successful': 1.0 if i < 7 else 0.0,
             },
             'loss': float(i) * 0.5,

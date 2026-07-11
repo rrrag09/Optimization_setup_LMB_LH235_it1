@@ -7,20 +7,18 @@ import shutil
 class DataExtractor:
     def __init__(self):
         self.piston_txt_metrics = [
-            "Mechanical_Power_Loss",
-            "F_Contact_3", 
-            "F_Contact_4" 
+            "Total_Mechanical_Power_Loss",
+            "Total_Volumetric_Power_Loss"
         ]
         
         self.matlab_files = {
-            "Piston_Contact_Pressure.txt": 0.00001,       # MPa/Pa -> Bar
+            "Piston_Wear_Depth.txt": 1000000.0,
         }
 
     def extract_metrics(self, run_dir):
         results = {
-            "Mechanical_Power_Loss": None,
-            "CF_Case": None,
-            "Max_Piston_Contact_Pressure": None,
+            "Total_powerloss": None,
+            "Wear_depth": None,
         }
 
         output_dir = os.path.join(run_dir, "output", "piston")
@@ -34,11 +32,11 @@ class DataExtractor:
 
         # 2. Parse Matlab files
         if os.path.exists(matlab_dir):
-            contact_pressure_file = os.path.join(matlab_dir, "Piston_Contact_Pressure.txt")
+            wear_depth_file = os.path.join(matlab_dir, "Piston_Wear_Depth.txt")
 
-            val, _ = self._parse_matlab_txt_fast(contact_pressure_file, self.matlab_files["Piston_Contact_Pressure.txt"])
+            val, _ = self._parse_matlab_txt_fast(wear_depth_file, 1000000.0, conditional_avg=True)
             if val is not None:
-                results["Max_Piston_Contact_Pressure"] = val
+                results["Wear_depth"] = val
 
         # 3. Extract Target Revolutions
         target_revs = 5 # Default
@@ -94,7 +92,7 @@ class DataExtractor:
                 shutil.rmtree(vtk_dir, ignore_errors=True)
 
             if os.path.exists(matlab_dir):
-                needed_files = set(self.matlab_files.keys())
+                needed_files = {"Piston_Wear_Depth.txt"}
                 for item in os.listdir(matlab_dir):
                     if item in needed_files:
                         continue
@@ -121,9 +119,8 @@ class DataExtractor:
             header = lines[0].strip().split('\t')
             col_map = {name: i for i, name in enumerate(header)}
             
-            mech_loss_idx = col_map.get("Mechanical_Power_Loss")
-            f3_idx = col_map.get("F_Contact_3")
-            f4_idx = col_map.get("F_Contact_4")
+            mech_loss_idx = col_map.get("Total_Mechanical_Power_Loss")
+            vol_loss_idx = col_map.get("Total_Volumetric_Power_Loss")
             rev_idx = col_map.get("revolution")
             
             if rev_idx is None:
@@ -148,35 +145,27 @@ class DataExtractor:
             max_rev = max(rev_vals)
             cutoff = max_rev - 1.0 # Last revolution
             
-            mech_loss_sum = 0.0
-            cf_case_sum = 0.0
+            total_powerloss_sum = 0.0
             count = 0
             
             for r_val, parts in data_rows:
                 if r_val >= cutoff:
                     count += 1
-                    if mech_loss_idx is not None:
-                         try: mech_loss_sum += float(parts[mech_loss_idx])
-                         except: pass
-                    if f3_idx is not None and f4_idx is not None:
-                        try:
-                            v3 = float(parts[f3_idx])
-                            v4 = float(parts[f4_idx])
-                            cf_case_sum += math.sqrt(v3*v3 + v4*v4)
-                        except: pass
+                    try:
+                        m_loss = float(parts[mech_loss_idx]) if mech_loss_idx is not None else 0.0
+                        v_loss = float(parts[vol_loss_idx]) if vol_loss_idx is not None else 0.0
+                        total_powerloss_sum += (m_loss + v_loss)
+                    except: pass
             
             metrics = {}
             if count > 0:
-                if mech_loss_idx is not None:
-                    metrics["Mechanical_Power_Loss"] = mech_loss_sum / count
-                if f3_idx is not None and f4_idx is not None:
-                    metrics["CF_Case"] = cf_case_sum / count
+                metrics["Total_powerloss"] = total_powerloss_sum / count
             
             return metrics
         except Exception:
             return {}
 
-    def _parse_matlab_txt_fast(self, filepath, conversion_factor):
+    def _parse_matlab_txt_fast(self, filepath, conversion_factor, conditional_avg=False):
         if not os.path.exists(filepath):
             return None, None
         
@@ -224,6 +213,10 @@ class DataExtractor:
             if count == 0:
                 return None, None
             
-            return np.mean(max_vals), np.mean(mean_vals)
+            if conditional_avg:
+                non_zero_maxes = [v for v in max_vals if v > 0]
+                return (np.mean(non_zero_maxes) if len(non_zero_maxes) > 0 else 0.0), (np.mean(mean_vals) if len(mean_vals) > 0 else 0.0)
+            else:
+                return np.mean(max_vals), np.mean(mean_vals)
         except Exception:
             return None, None
