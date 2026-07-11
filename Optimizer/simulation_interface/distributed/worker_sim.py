@@ -235,12 +235,8 @@ def run_trial(trial_id: int, params: dict, dry_run: bool = False):
                 return None, f"fsti_piston.exe exited {returncode}, no metrics extracted"
 
         return metrics, None
-    finally:
-        # 5. Always clean up the workspace (saves disk space on the remote drive).
-        shutil.rmtree(workspace, ignore_errors=True)
-
-
-# ---------------------------------------------------------------------------
+    except Exception as e:
+        return None, f"Unexpected error: {e}"
 # Entry point
 # ---------------------------------------------------------------------------
 def _write_result(result_path: str, payload: dict) -> None:

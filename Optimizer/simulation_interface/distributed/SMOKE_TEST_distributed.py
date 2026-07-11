@@ -130,7 +130,7 @@ def test_worker_dry_run(tmp: Path) -> None:
         assert metrics[key] is not None, f"key {key} is None"
     assert out["returncode"] == 0, f"non-zero exit: {out['returncode']}"
 
-    assert not (worker_dir / "workspace_trial_101").exists(), "workspace not cleaned"
+    assert (worker_dir / "workspace_trial_101").exists(), "workspace should not be cleaned"
     assert not (worker_dir / "trial_101_request.json").exists(), "request not consumed"
 
     print(f"    PASS: trial 101 wrote ok status, metrics={ {k: round(v, 3) for k, v in metrics.items() if isinstance(v, (int, float))} }")

@@ -77,35 +77,7 @@ class DataExtractor:
                 pass
         results["Piston_Txt_Row_Count"] = row_count
 
-        # --- Cleanup Logic ---
-        # Remove everything in matlab/ that we are NOT explicitly
-        # reading.  ``self.matlab_files`` is the whitelist -- only the
-        # files listed there are kept.  In particular, the
-        # Piston_Gap_Pressure.txt file produced by the simulation is
-        # no longer used by the optimizer and is therefore deleted
-        # here.  This is intentional: it keeps the per-trial
-        # output/piston/matlab/ directory small and prevents stale
-        # gap-pressure data from being inspected by mistake.
-        try:
-            vtk_dir = os.path.join(output_dir, "vtk")
-            if os.path.exists(vtk_dir):
-                shutil.rmtree(vtk_dir, ignore_errors=True)
-
-            if os.path.exists(matlab_dir):
-                needed_files = {"Piston_Wear_Depth.txt"}
-                for item in os.listdir(matlab_dir):
-                    if item in needed_files:
-                        continue
-                    item_path = os.path.join(matlab_dir, item)
-                    try:
-                        if os.path.isfile(item_path):
-                            os.remove(item_path)
-                        elif os.path.isdir(item_path):
-                            shutil.rmtree(item_path, ignore_errors=True)
-                    except OSError:
-                        pass
-        except OSError:
-            pass
+        # (Cleanup logic has been removed to preserve all data during the batch)
 
         return results
 

@@ -465,7 +465,29 @@ _emergency_count = 0
 # When _DISTRIBUTED_POOL is None, the legacy in-process ThreadPoolExecutor path runs.
 _DISTRIBUTED_POOL = None
 _DISTRIBUTED_QUEUE = None
-
+def _process_batch_cleanup(batch_results, is_distributed=False):
+    """
+    Deletes the bottom 90% (worst loss) of trial workspaces in a batch.
+    Keeps the top 10% (best loss) of trial workspaces.
+    """
+    if not batch_results: return
+    batch_results.sort(key=lambda x: x['loss'])
+    num_keep = max(1, int(len(batch_results) * 0.10))
+    keep_trials = set(r['trial_id'] for r in batch_results[:num_keep])
+    
+    for r in batch_results:
+        if r['trial_id'] not in keep_trials:
+            if is_distributed and r.get('worker_path'):
+                folder = os.path.join(r['worker_path'], f"workspace_trial_{r['trial_id']}")
+            else:
+                from simulation_interface.runner import SIM_FILES_DIR
+                folder = os.path.join(SIM_FILES_DIR, f"workspace_trial_{r['trial_id']}")
+            try:
+                if os.path.exists(folder):
+                    shutil.rmtree(folder, ignore_errors=True)
+                    logger.info(f"Deleted workspace for Trial {r['trial_id']} (loss={r['loss']:.4f})")
+            except Exception as e:
+                logger.warning(f"Failed to delete workspace {folder}: {e}")
 
 def _consume_trial_result(trial_index: int, parameters: dict, raw_metrics: dict,
                           loss: float, status: str, error_msg: Optional[str] = None,
@@ -599,6 +621,7 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
         "is_successful": 0.0,
     }
     last_plot_at = 0  # completed-trial count when we last updated the PNG
+    _distributed_batch_results = []
 
     _DIST_TRACE = os.environ.get("DIST_LOOP_TRACE", "0") == "1"
     _dist_iter = [0]
@@ -660,6 +683,11 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
                 error_msg=error_msg,
                 is_future_failure=is_future_failure,
             )
+            _distributed_batch_results.append({
+                "trial_id": trial_id,
+                "loss": loss,
+                "worker_path": handle.worker_path
+            })
             progress = True
 
         # 2. Check for trial timeouts.
@@ -683,6 +711,11 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
                     error_msg=f"Timeout after {request_timeout:.0f}s on {handle.worker_path}",
                     is_future_failure=True,
                 )
+                _distributed_batch_results.append({
+                    "trial_id": trial_id,
+                    "loss": 9999.0,
+                    "worker_path": handle.worker_path
+                })
                 progress = True
 
         # 3. Ask for new trials if we have headroom AND budget remaining.
@@ -727,6 +760,10 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
             except Exception as e:
                 logger.warning(f"[Distributed] Plot update failed: {e}")
             last_plot_at = completed_trials_count
+            
+            _process_batch_cleanup(_distributed_batch_results, is_distributed=True)
+            _distributed_batch_results.clear()
+            
             logger.info(
                 f"[Distributed] Batch milestone. "
                 f"Completed={completed_trials_count}/{total_iterations}, "
@@ -1004,6 +1041,9 @@ def main() -> None:
                     error_msg=result.get("error"),
                     is_future_failure=result.get("is_future_failure", False),
                 )
+            
+            cleanup_list = [{"trial_id": r["trial_index"], "loss": r["loss"]} for r in batch_results]
+            _process_batch_cleanup(cleanup_list, is_distributed=False)
 
         # Update PNG after every batch
         plot_optimization_history(optimizer.get_results(), CONFIG.get('constraints', {}))
