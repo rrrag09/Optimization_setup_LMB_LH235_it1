@@ -182,8 +182,8 @@ distributed:
 
   # Maximum wall-clock seconds a trial may run before the dispatcher force-
   # fails it (kills the subprocess + reports is_future_failure=True to the
-  # optimizer).  Matches the existing 12-hour cap in main.py.
-  request_timeout_seconds: 43200
+  # optimizer).  Matches the existing 48-hour cap in main.py.
+  request_timeout_seconds: 172800
 
   # A worker dir that fails `os.listdir` for this many seconds is marked
   # DEAD; the dispatcher stops sending it new trials until it recovers.

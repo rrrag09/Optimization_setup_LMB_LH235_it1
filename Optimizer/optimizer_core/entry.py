@@ -87,7 +87,7 @@ def _maybe_start_distributed(config: dict):
         worker_paths=worker_paths,
         python_executable=py_exe,
         stale_worker_seconds=float(dist_cfg.get("stale_worker_seconds", 1800)),
-        worker_timeout_seconds=float(dist_cfg.get("request_timeout_seconds", 43200)),
+        worker_timeout_seconds=float(dist_cfg.get("request_timeout_seconds", 172800)),
         use_remote_daemons=int(dist_cfg.get("remote_daemons", 0)) == 1,
         capacity_per_worker=int(dist_cfg.get("workers_per_node", 1)),
     )

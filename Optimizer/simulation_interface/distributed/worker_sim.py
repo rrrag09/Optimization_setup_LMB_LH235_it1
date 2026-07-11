@@ -121,6 +121,17 @@ def _run_exe_blocking(exe_path: str, cwd: str, log_path: str, trial_id: int) -> 
             text=True,
             bufsize=1,
         )
+        import threading
+        def kill_sim():
+            logf.write(f"\n[Trial {trial_id}] Exceeded 48 hours! Killing process.\n")
+            try:
+                process.kill()
+            except:
+                pass
+                
+        timer = threading.Timer(172800, kill_sim)
+        timer.start()
+
         try:
             while True:
                 line = process.stdout.readline()
@@ -135,7 +146,7 @@ def _run_exe_blocking(exe_path: str, cwd: str, log_path: str, trial_id: int) -> 
                 logf.write(f"\n--- STDERR ---\n{err_output}\n")
                 logf.flush()
 
-            returncode = process.wait(timeout=43200)  # 12-hour cap
+            returncode = process.wait(timeout=172800)  # 48-hour cap
         except Exception as e:
             logf.write(f"\nFATAL: {e}\n")
             logf.flush()
@@ -144,6 +155,8 @@ def _run_exe_blocking(exe_path: str, cwd: str, log_path: str, trial_id: int) -> 
             except Exception:
                 pass
             returncode = -1
+        finally:
+            timer.cancel()
 
         logf.write("\n==================================================\n")
         logf.write(f"END: exit={returncode} at {time.ctime()}\n")

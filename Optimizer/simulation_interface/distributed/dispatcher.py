@@ -101,7 +101,7 @@ class WorkerPool:
         python_executable: Optional[str] = None,
         worker_script_name: str = "worker_sim.py",
         stale_worker_seconds: float = 1800.0,
-        worker_timeout_seconds: float = 43200.0,
+        worker_timeout_seconds: float = 172800.0,
         use_remote_daemons: bool = False,
         capacity_per_worker: int = 1,
     ):

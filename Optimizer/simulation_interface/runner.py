@@ -6,6 +6,7 @@ import subprocess
 import logging
 import shutil
 import time
+import threading
 from typing import Dict, Any, Optional
 
 logger = logging.getLogger(__name__)
@@ -142,6 +143,17 @@ def execute_run(trial_id: int, parameters: Dict[str, Any], constraints: Dict[str
             log_f.write("==================================================\n\n")
             log_f.flush()
 
+            import threading
+            def kill_sim():
+                logger.warning(f"[Trial {trial_id}] Exceeded 48 hours! Killing process.")
+                try:
+                    process.kill()
+                except:
+                    pass
+                    
+            timer = threading.Timer(172800, kill_sim)
+            timer.start()
+
             try:
                 while True:
                     line = process.stdout.readline()
@@ -156,11 +168,13 @@ def execute_run(trial_id: int, parameters: Dict[str, Any], constraints: Dict[str
                     log_f.write(f"\n--- STDERR ---\n{err_output}\n")
                     log_f.flush()
 
-                returncode = process.wait(timeout=43200) # 12 hours timeout
+                returncode = process.wait(timeout=172800) # 48 hours timeout
             except Exception as e:
                 logger.error(f"[Trial {trial_id}] Error while monitoring process: {e}")
                 process.kill()
                 returncode = -1
+            finally:
+                timer.cancel()
 
             if returncode == 0:
                 log_f.write("\n==================================================\n")

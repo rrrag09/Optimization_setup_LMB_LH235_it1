@@ -588,7 +588,7 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
     global completed_trials_count
 
     dist_cfg = CONFIG.get('distributed', {})
-    request_timeout = float(dist_cfg.get('request_timeout_seconds', 43200))
+    request_timeout = float(dist_cfg.get('request_timeout_seconds', 172800))
     constraints = CONFIG.get('constraints', {})
 
     pending_asks: Dict[int, dict] = {}        # trial_id -> parameters
@@ -970,7 +970,7 @@ def main() -> None:
             batch_results = []
             for future, trial_index in zip(futures, trial_indices):
                 try:
-                    result = future.result(timeout=43200)  # 12 hours timeout per trial
+                    result = future.result(timeout=172800)  # 48 hours timeout per trial
                     batch_results.append(result)
                 except Exception as e:
                     fail_metrics = {"Total_powerloss": 9999.0, "Wear_depth": 9999.0, "is_successful": 0.0}
