@@ -265,21 +265,14 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     if constraints is None:
         constraints = {}
 
-    # Compute loss from raw metrics if 'loss' column is missing
-    # (Bayesian optimizer's get_results() doesn't include loss, we compute it here)
     if 'loss' not in df.columns:
         from optimizer_core.cost_function import AugmentedLagrangian
         lagr = AugmentedLagrangian({'constraints': constraints})
         losses = []
         for _, row in df.iterrows():
             try:
-                # Build the metrics dict using the CURRENT cost
-                # function's keys (mirror ``cost_function.calculate_loss``).
-                # If a row is missing a key, omit it -- the cost function
-                # already handles ``None`` inputs by skipping the term.
                 metrics: Dict[str, float] = {}
-                for key in ('Total_powerloss',
-                            'Wear_depth'):
+                for key in ('Total_powerloss', 'Wear_depth'):
                     v = row.get(key)
                     if v is not None and not pd.isna(v):
                         metrics[key] = float(v)
@@ -288,8 +281,6 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
                     metrics['is_successful'] = float(is_succ)
                 loss = lagr.calculate_penalty(metrics)
             except (OverflowError, ValueError, RuntimeWarning):
-                # Crash trials have extreme values (9999) that overflow sigmoid
-                # Use the primary objective as fallback if reasonable, else a large penalty
                 mpl = float(row.get('Total_powerloss', 9999.0)) if row.get('Total_powerloss') is not None else 9999.0
                 loss = min(mpl, 9999.0)
             losses.append(loss)
@@ -305,10 +296,7 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     is_successful = pd.to_numeric(df.get('is_successful', pd.Series([0.0] * len(df))), errors='coerce').fillna(0.0)
     is_crash = df.get('is_crash', pd.Series([False] * len(df))).fillna(False).astype(bool).tolist()
 
-    feasible_mask = (
-        (is_successful >= 1.0) &
-        (~pd.Series(is_crash))
-    )
+    feasible_mask = (is_successful >= 1.0) & (~pd.Series(is_crash))
 
     ignore_cols = {
         'trial_index', 'loss', 'loss_plot', 'generation_node', 'is_successful', 'source', 'is_crash', 'is_future_failure',
@@ -316,14 +304,21 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     }
     raw_params = [col for col in df.columns if col not in ignore_cols]
     
-    # Ensure metrics are always plotted at the very bottom
     metrics_to_bottom = [m for m in ['Total_powerloss', 'Wear_depth'] if m in raw_params]
     params = [p for p in raw_params if p not in metrics_to_bottom] + metrics_to_bottom
 
-    num_subplots = 1 + len(params)
-    fig, axes = plt.subplots(num_subplots, 1, figsize=(12, 3 * num_subplots), sharex=True)
-    if num_subplots == 1:
-        axes = [axes]
+    import math
+    import matplotlib.gridspec as gridspec
+    
+    num_params = len(params)
+    rows = math.ceil(num_params / 2.0)
+    total_rows = rows + 1
+    figsize = (16, 4 * total_rows)
+    fig = plt.figure(figsize=figsize)
+    gs = gridspec.GridSpec(total_rows, 2, figure=fig, hspace=0.35, wspace=0.15)
+    
+    ax0 = fig.add_subplot(gs[0, :])
+    axes = [ax0]
 
     feasible_losses = [(t, l) for t, l, f in zip(trials, loss, feasible_mask) if f and l is not None and l < 1000.0]
     best_trial = None
@@ -331,9 +326,12 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     if feasible_losses:
         best_trial, best_loss = min(feasible_losses, key=lambda x: x[1])
 
-    all_loss_valid = [(t, l) for t, l in zip(trials, loss) if l is not None and l < 1000.0]
-
-    ax0 = axes[0]
+    COLOR_SUCCESS = '#2ecc71'
+    COLOR_CRASH = '#e74c3c'
+    COLOR_INFEASIBLE = '#f39c12'
+    COLOR_BEST = '#3498db'
+    COLOR_LINE = '#bdc3c7'
+    COLOR_BG = '#f8f9fa'
 
     sorted_pairs = sorted(zip(trials, loss, is_crash, feasible_mask.tolist() if hasattr(feasible_mask, 'tolist') else feasible_mask), key=lambda x: x[0])
     sorted_trials = [p[0] for p in sorted_pairs]
@@ -343,44 +341,49 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     infeasible_pairs = [(t, l) for t, l, c, f in sorted_pairs if (not c) and (not f) and l is not None and l < 1000.0]
     feasible_pairs = [(t, l) for t, l, c, f in sorted_pairs if (not c) and f and l is not None and l < 1000.0]
 
+    ax0.minorticks_on()
+    ax0.grid(True, which="both", ls="--", zorder=0, color='#e9ecef')
+
     if sorted_loss:
-        ax0.plot(sorted_trials, sorted_loss, color='lightgray', linewidth=1, linestyle='-', zorder=1)
+        ax0.plot(sorted_trials, sorted_loss, color=COLOR_LINE, linewidth=1.5, linestyle='-', zorder=1)
 
     if crashed_pairs:
         cx, cy = zip(*crashed_pairs)
-        ax0.plot(cx, cy, 'rx', markersize=10, markeredgewidth=2, label='Crashed', zorder=2)
+        ax0.scatter(cx, cy, color=COLOR_CRASH, marker='x', s=100, linewidths=2, label='Crashed', zorder=2, alpha=0.5)
 
     if infeasible_pairs:
         ix, iy = zip(*infeasible_pairs)
-        ax0.plot(ix, iy, 'o', color='orange', markersize=7, markerfacecolor='orange', label='Constraints Failed', zorder=2)
+        ax0.scatter(ix, iy, color=COLOR_INFEASIBLE, marker='o', s=60, label='Constraints Failed', zorder=2, alpha=0.5)
 
     if feasible_pairs:
         fx, fy = zip(*feasible_pairs)
-        ax0.plot(fx, fy, 'o', color='green', markersize=7, markerfacecolor='green', label='Passed All Constraints', zorder=2)
+        ax0.scatter(fx, fy, color=COLOR_SUCCESS, marker='o', s=80, label='Passed All Constraints', zorder=3, alpha=0.9)
 
     ax0.set_yscale('log')
     ax0.set_ylabel('Total Loss (Log Scale)')
-    ax0.set_title('Optimization History')
-    ax0.grid(True, which="both", ls="--")
+    ax0.set_title('Optimization Convergence History', fontsize=14, fontweight='bold', pad=10)
+    ax0.set_xlabel('Trial Index (Iteration)')
 
     if best_trial is not None:
-        best_row = df[df['trial_index'] == best_trial].iloc[0]
-        ax0.axvline(x=best_trial, color='blue', linestyle='--', alpha=0.5, linewidth=1.2)
-        ax0.plot(best_trial, best_loss, marker='*', color='gold', markersize=22, markeredgecolor='black', markeredgewidth=0.8, zorder=10, label=f'Best Trial {int(best_trial)} Loss:{best_loss:.2f}')
+        ax0.axvline(x=best_trial, color=COLOR_BEST, linestyle='--', alpha=0.8, linewidth=2, zorder=9)
+        ax0.plot(best_trial, best_loss, marker='*', color=COLOR_BEST, markersize=24, markeredgecolor='black', markeredgewidth=1, zorder=10, label=f'Best Trial {int(best_trial)} (Loss:{best_loss:.2f})')
 
     legend_lines = [
-        plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='green', markersize=8, label='Passed All Constraints'),
-        plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='orange', markersize=8, label='Constraints Failed'),
-        plt.Line2D([0], [0], marker='x', color='red', markersize=8, markeredgewidth=2, label='Crashed'),
-        plt.Line2D([0], [0], marker='*', color='gold', markersize=12, markeredgecolor='black', label='Best Feasible'),
+        plt.Line2D([0], [0], marker='o', color='w', markerfacecolor=COLOR_SUCCESS, markersize=10, alpha=0.9, label='Passed All Constraints'),
+        plt.Line2D([0], [0], marker='o', color='w', markerfacecolor=COLOR_INFEASIBLE, markersize=8, alpha=0.5, label='Constraints Failed'),
+        plt.Line2D([0], [0], marker='x', color=COLOR_CRASH, markersize=10, markeredgewidth=2, alpha=0.5, linestyle='None', label='Crashed'),
+        plt.Line2D([0], [0], marker='*', color=COLOR_BEST, markersize=16, markeredgecolor='black', linestyle='None', label='Best Feasible'),
     ]
-    ax0.legend(handles=legend_lines, loc='upper right')
+    ax0.legend(handles=legend_lines, loc='upper right', framealpha=0.9)
 
     for i, param in enumerate(params):
-        ax = axes[i + 1]
+        r_idx = (i // 2) + 1
+        c_idx = i % 2
+        ax = fig.add_subplot(gs[r_idx, c_idx])
+        axes.append(ax)
+        
         param_vals = df[param].tolist()
-        is_metric = param in ('Total_powerloss',
-                              'Wear_depth')
+        is_metric = param in ('Total_powerloss', 'Wear_depth')
         
         valid_vals = []
         for pv, c in zip(param_vals, is_crash):
@@ -397,66 +400,63 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
         margin = (max_valid - min_valid) * 0.05 if max_valid > min_valid else max_valid * 0.05
         plot_y_crash = max_valid + margin
 
+        ax.minorticks_on()
+        ax.grid(True, which="both", ls="--", zorder=0, color='#e9ecef')
+
         for t, pv, c, f in zip(trials, param_vals, is_crash, feasible_mask):
             if c:
-                if not is_metric:
-                    ax.plot(t, pv, 'rx', markersize=8, markeredgewidth=1.5)
-                else:
-                    ax.plot(t, plot_y_crash, 'rx', markersize=8, markeredgewidth=1.5)
+                val = plot_y_crash if is_metric else pv
+                ax.plot(t, val, marker='x', color=COLOR_CRASH, markersize=8, markeredgewidth=1.5, alpha=0.5, zorder=2)
             elif f:
-                ax.plot(t, pv, 'go', markersize=5, markerfacecolor='green')
+                ax.plot(t, pv, marker='o', color=COLOR_SUCCESS, markersize=6, alpha=0.9, zorder=3)
             else:
-                ax.plot(t, pv, 'o', color='orange', markersize=5, markerfacecolor='orange')
+                ax.plot(t, pv, marker='o', color=COLOR_INFEASIBLE, markersize=6, alpha=0.5, zorder=2)
                 
         if is_metric and valid_vals:
             ax.set_ylim(min_valid - margin, plot_y_crash + margin)
-        ax.set_ylabel(param)
-        ax.grid(True)
+        ax.set_ylabel(param, fontweight='bold')
+        ax.set_xlabel('Trial Index (Iteration)')
+        
         if best_trial is not None:
-            ax.axvline(x=best_trial, color='blue', linestyle='--', alpha=0.5, linewidth=1.2)
-
-    axes[-1].set_xlabel('Trial Index (Iteration)')
+            ax.axvline(x=best_trial, color=COLOR_BEST, linestyle='--', alpha=0.8, linewidth=1.5, zorder=9)
 
     n_crashed = sum(is_crash)
     n_infeasible = sum(1 for c, f in zip(is_crash, feasible_mask) if (not c) and (not f))
     n_feasible = sum(feasible_mask)
 
-    # Build best design info text
     if best_trial is not None:
-        # Get best trial row
         best_row = df[df['trial_index'] == best_trial].iloc[0]
-        # Get parameter values for best design
-        ignore_cols = {'trial_index', 'loss', 'loss_plot', 'generation_node', 'is_successful', 'source',
-                       'is_crash', 'is_future_failure', 'Final_dB_Level', 'P_feas', 'penalty', 'base', 'loss_val'}
         best_params = {}
         for k, v in best_row.items():
             if k not in ignore_cols and not pd.isna(v):
                 try:
                     best_params[k] = round(float(v), 2)
                 except (TypeError, ValueError):
-                    best_params[k] = v  # keep non-numeric as-is
-        params_text = ", ".join([f"{k}={v}" for k, v in best_params.items()])
+                    best_params[k] = v
+                    
+        # Wrap parameters string
+        params_str = ", ".join([f"{k}={v}" for k, v in best_params.items()])
+        wrapped_params = "\n".join(textwrap.wrap(params_str, width=100))
 
         constraint_text = (
-            f"Constraints: is_successful>=1.0\n"
+            f"Constraints: is_successful >= 1.0\n"
             f"Trials: {n_feasible} feasible | {n_infeasible} constraint-failed | {n_crashed} crashed | Total: {len(df)}\n"
             f"Best: Trial {int(best_trial)} | Loss: {best_loss:.2f}\n"
-            f"Best Design: {params_text}"
+            f"Best Design: {wrapped_params}"
         )
     else:
         constraint_text = (
-            f"Constraints: is_successful>=1.0\n"
+            f"Constraints: is_successful >= 1.0\n"
             f"Trials: {n_feasible} feasible | {n_infeasible} constraint-failed | {n_crashed} crashed | Total: {len(df)}\n"
             f"No feasible designs found."
         )
-    fig.text(0.5, 0.01, constraint_text, ha='center', fontsize=9, style='italic',
-             bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
+        
+    fig.text(0.5, -0.02, constraint_text, ha='center', va='top', fontsize=10, family='monospace',
+             bbox=dict(boxstyle='round,pad=0.8', facecolor=COLOR_BG, edgecolor='#dee2e6', alpha=0.95))
 
-    plt.tight_layout(rect=[0, 0.03, 1, 1])
-    plot_path = os.path.join(OPTIMIZER_DIR, "optimization_progress.png")
-    plt.savefig(plot_path, dpi=150)
+    plt.savefig(os.path.join(OPTIMIZER_DIR, "optimization_progress.png"), dpi=200, bbox_inches='tight')
     plt.close(fig)
-    logger.info(f"Plot saved to {plot_path}")
+    logger.info(f"Plot saved to optimization_progress.png")
 
 _emergency_optimizer = None
 _emergency_count = 0
