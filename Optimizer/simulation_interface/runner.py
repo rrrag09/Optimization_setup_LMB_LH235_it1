@@ -18,7 +18,7 @@ BASE_SIM_DIR = os.path.join(SIM_FILES_DIR, "T60_2850rpm_8bar_100d_base")
 
 # Add optimizer_core to sys path so we can import input_generator
 sys.path.append(os.path.join(PARENT_DIR, "optimizer_core"))
-from input_generator import generate_profile
+from input_generator import generate_profile, update_geometry_clearance
 
 def cleanup_workspaces():
     """
@@ -90,6 +90,13 @@ def execute_run(trial_id: int, parameters: Dict[str, Any], constraints: Dict[str
         case = parameters.get('case', 0.0)
         
         generate_profile(case, DC, lsp, profile_path)
+        
+        # 2b. Update clearance in geometry.txt
+        if 'clearance' in parameters:
+            ok, err = update_geometry_clearance(input_dir, parameters['clearance'])
+            if not ok:
+                logger.error(f"[Trial {trial_id}] Failed to update clearance: {err}")
+                return None
         
         # 3. Edit options_piston.txt
         options_file = os.path.join(input_dir, "options_piston.txt")

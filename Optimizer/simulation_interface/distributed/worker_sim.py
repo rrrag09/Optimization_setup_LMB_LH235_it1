@@ -98,6 +98,43 @@ def edit_options_piston_txt(input_dir: str, profile_filename: str):
     return True, None
 
 
+def update_geometry_clearance(input_dir: str, clearance: float):
+    """
+    Reads geometry.txt, finds dK, computes dZ = dK + clearance, 
+    and writes back the updated dZ to geometry.txt.
+    """
+    geom_path = os.path.join(input_dir, "geometry.txt")
+    if not os.path.exists(geom_path):
+        return False, f"geometry.txt not found at {geom_path}"
+    
+    try:
+        with open(geom_path, 'r', encoding='utf-8') as f:
+            lines = f.readlines()
+            
+        dk_val = 29.0
+        for line in lines:
+            if line.strip().startswith('dK\t') or line.strip().startswith('dK '):
+                parts = line.split()
+                if len(parts) >= 2:
+                    try: dk_val = float(parts[1])
+                    except: pass
+                    
+        new_dz = dk_val + float(clearance)
+        
+        for i, line in enumerate(lines):
+            if line.strip().startswith('dZ\t') or line.strip().startswith('dZ '):
+                indent = line[:len(line) - len(line.lstrip())]
+                lines[i] = f"{indent}dZ\t{new_dz:.6f}\n"
+                break
+                
+        with open(geom_path, 'w', encoding='utf-8') as f:
+            f.writelines(lines)
+            
+        return True, ""
+    except Exception as e:
+        return False, str(e)
+
+
 def _run_exe_blocking(exe_path: str, cwd: str, log_path: str, trial_id: int) -> int:
     """
     Run ``exe_path`` with cwd=cwd, stream stdout/stderr into ``log_path``.
@@ -206,6 +243,12 @@ def run_trial(trial_id: int, params: dict, dry_run: bool = False):
         DC = float(params.get("DC", 0.0))
         lsp = float(params.get("lsp", 0.0))
         generate_profile(case, DC, lsp, profile_path)
+
+        # 2b. Update clearance in geometry.txt
+        if "clearance" in params:
+            ok, err = update_geometry_clearance(input_dir, float(params["clearance"]))
+            if not ok:
+                return None, f"Failed to update clearance: {err}"
 
         # 3. Edit options_piston.txt
         ok, err = edit_options_piston_txt(input_dir, profile_filename)

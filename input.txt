@@ -430,3 +430,4 @@ constraints:
 lsp  = (-20.0, 20.0)   # Liner spring position (mm)       -- continuous
 DC   = (1, 40)         # Damping coefficient              -- continuous
 case = (1, 40)         # Case stiffness (or similar)      -- continuous
+clearance = (0.020, 0.090, 0.002) # Clearance between piston and bushing

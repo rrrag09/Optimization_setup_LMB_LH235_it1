@@ -62,4 +62,39 @@ def generate_profile(case, DC, lsp, output_path, l_KG=74.753):
     
     data = calculate_composite_profile(delta_top, delta_bot, l_s_P, l_KG)
     save_profile_txt(data, output_path)
-    return output_path
+
+def update_geometry_clearance(input_dir: str, clearance: float):
+    """
+    Reads geometry.txt, finds dK, computes dZ = dK + clearance, 
+    and writes back the updated dZ to geometry.txt.
+    """
+    geom_path = os.path.join(input_dir, "geometry.txt")
+    if not os.path.exists(geom_path):
+        return False, f"geometry.txt not found at {geom_path}"
+    
+    try:
+        with open(geom_path, 'r', encoding='utf-8') as f:
+            lines = f.readlines()
+            
+        dk_val = 29.0
+        for line in lines:
+            if line.strip().startswith('dK\t') or line.strip().startswith('dK '):
+                parts = line.split()
+                if len(parts) >= 2:
+                    try: dk_val = float(parts[1])
+                    except: pass
+                    
+        new_dz = dk_val + float(clearance)
+        
+        for i, line in enumerate(lines):
+            if line.strip().startswith('dZ\t') or line.strip().startswith('dZ '):
+                indent = line[:len(line) - len(line.lstrip())]
+                lines[i] = f"{indent}dZ\t{new_dz:.6f}\n"
+                break
+                
+        with open(geom_path, 'w', encoding='utf-8') as f:
+            f.writelines(lines)
+            
+        return True, ""
+    except Exception as e:
+        return False, str(e)
