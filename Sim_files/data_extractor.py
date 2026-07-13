@@ -1,0 +1,194 @@
+import os
+import re
+import math
+import numpy as np
+import shutil
+
+class DataExtractor:
+    def __init__(self):
+        self.piston_txt_metrics = [
+            "Total_Mechanical_Power_Loss",
+            "Total_Volumetric_Power_Loss"
+        ]
+        
+        self.matlab_files = {
+            "Piston_Wear_Depth.txt": 1000000.0,
+        }
+
+    def extract_metrics(self, run_dir):
+        results = {
+            "Total_powerloss": None,
+            "Wear_depth": None,
+        }
+
+        output_dir = os.path.join(run_dir, "output", "piston")
+        piston_txt = os.path.join(output_dir, "piston.txt")
+        matlab_dir = os.path.join(output_dir, "matlab")
+
+        # 1. Parse piston.txt
+        if os.path.exists(piston_txt):
+            piston_data = self._parse_piston_txt(piston_txt)
+            results.update(piston_data)
+
+        # 2. Parse Matlab files
+        if os.path.exists(matlab_dir):
+            wear_depth_file = os.path.join(matlab_dir, "Piston_Wear_Depth.txt")
+
+            val, _ = self._parse_matlab_txt_fast(wear_depth_file, 1000000.0, conditional_avg=True)
+            if val is not None:
+                results["Wear_depth"] = val
+
+        # 3. Extract Target Revolutions
+        target_revs = 5 # Default
+        lubrication_file = os.path.join(run_dir, "input", "lubrication_module.txt")
+        if os.path.exists(lubrication_file):
+            try:
+                with open(lubrication_file, "r") as f:
+                    for line in f:
+                        if line.strip().startswith("n_lubrication_revolutions"):
+                            parts = line.split()
+                            if len(parts) >= 2:
+                                target_revs = int(parts[1])
+            except Exception as e:
+                pass
+        results["Target_Revolutions"] = target_revs
+
+        # 4. Extract Completed Revolutions from piston_log.txt
+        completed_revs = 0
+        piston_log_file = os.path.join(run_dir, "piston_log.txt")
+        if os.path.exists(piston_log_file):
+            try:
+                with open(piston_log_file, "r") as f:
+                    content = f.read()
+                    matches = re.findall(r'REVOLUTION:\s*(\d+)', content)
+                    if matches:
+                        completed_revs = int(matches[-1])
+            except Exception as e:
+                pass
+        results["Completed_Revolutions"] = completed_revs
+
+        # 5. Check piston.txt row count
+        row_count = 0
+        if os.path.exists(piston_txt):
+            try:
+                with open(piston_txt, "r") as f:
+                    row_count = sum(1 for line in f if line.strip()) - 1
+            except Exception:
+                pass
+        results["Piston_Txt_Row_Count"] = row_count
+
+        # (Cleanup logic has been removed to preserve all data during the batch)
+
+        return results
+
+    def _parse_piston_txt(self, filepath):
+        try:
+            with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+                lines = f.readlines()
+            
+            if not lines: return {}
+            
+            header = lines[0].strip().split('\t')
+            col_map = {name: i for i, name in enumerate(header)}
+            
+            mech_loss_idx = col_map.get("Total_Mechanical_Power_Loss")
+            vol_loss_idx = col_map.get("Total_Volumetric_Power_Loss")
+            rev_idx = col_map.get("revolution")
+            
+            if rev_idx is None:
+                if len(header) > 1: rev_idx = 1
+                else: return {}
+
+            data_rows = []
+            rev_vals = []
+            
+            for line in lines[1:]:
+                parts = line.strip().split('\t')
+                if len(parts) <= rev_idx: continue
+                try:
+                    r_val = float(parts[rev_idx])
+                    rev_vals.append(r_val)
+                    data_rows.append((r_val, parts))
+                except ValueError:
+                    continue
+            
+            if not rev_vals: return {}
+            
+            max_rev = max(rev_vals)
+            cutoff = max_rev - 1.0 # Last revolution
+            
+            total_powerloss_sum = 0.0
+            count = 0
+            
+            for r_val, parts in data_rows:
+                if r_val >= cutoff:
+                    count += 1
+                    try:
+                        m_loss = float(parts[mech_loss_idx]) if mech_loss_idx is not None else 0.0
+                        v_loss = float(parts[vol_loss_idx]) if vol_loss_idx is not None else 0.0
+                        total_powerloss_sum += (m_loss + v_loss)
+                    except: pass
+            
+            metrics = {}
+            if count > 0:
+                metrics["Total_powerloss"] = total_powerloss_sum / count
+            
+            return metrics
+        except Exception:
+            return {}
+
+    def _parse_matlab_txt_fast(self, filepath, conversion_factor, conditional_avg=False):
+        if not os.path.exists(filepath):
+            return None, None
+        
+        READ_SIZE = 20 * 1024 * 1024 
+        
+        try:
+            filesize = os.path.getsize(filepath)
+            with open(filepath, 'rb') as f:
+                if filesize > READ_SIZE:
+                    f.seek(-READ_SIZE, os.SEEK_END)
+                    raw_data = f.read()
+                    text_data = raw_data.decode('utf-8', errors='ignore')
+                else:
+                    text_data = f.read().decode('utf-8', errors='ignore')
+
+            chunks = text_data.split('%')
+            max_vals = []
+            mean_vals = []
+            count = 0
+            
+            for chunk in reversed(chunks):
+                stripped_chunk = chunk.strip()
+                if not stripped_chunk: continue
+                if not (stripped_chunk.startswith('PHI') or stripped_chunk.startswith('Revolution')): continue
+                    
+                first_newline = stripped_chunk.find('\n')
+                if first_newline == -1: continue
+                
+                numbers_str = stripped_chunk[first_newline+1:]
+                
+                try:
+                    matrix = np.fromstring(numbers_str, sep=' ')
+                    if matrix.size == 0: continue
+                    
+                    matrix = matrix * conversion_factor
+                    max_vals.append(np.nanmax(matrix))
+                    mean_vals.append(np.nanmean(matrix))
+                    
+                    count += 1
+                    if count >= 360:
+                        break
+                except ValueError:
+                    continue
+
+            if count == 0:
+                return None, None
+            
+            if conditional_avg:
+                non_zero_maxes = [v for v in max_vals if v > 0]
+                return (np.mean(non_zero_maxes) if len(non_zero_maxes) > 0 else 0.0), (np.mean(mean_vals) if len(mean_vals) > 0 else 0.0)
+            else:
+                return np.mean(max_vals), np.mean(mean_vals)
+        except Exception:
+            return None, None

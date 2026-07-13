@@ -14,7 +14,17 @@ logger = logging.getLogger(__name__)
 PARENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_DIR = os.path.dirname(PARENT_DIR)
 SIM_FILES_DIR = os.path.abspath(os.path.join(PROJECT_DIR, "Sim_files"))
-BASE_SIM_DIR = os.path.join(SIM_FILES_DIR, "T60_2850rpm_8bar_100d_base")
+def get_base_sim_dir(sim_root: str) -> Optional[str]:
+    if not os.path.exists(sim_root):
+        return None
+    for item in os.listdir(sim_root):
+        if item.endswith("_base"):
+            path = os.path.join(sim_root, item)
+            if os.path.isdir(path):
+                return path
+    return None
+
+BASE_SIM_DIR = get_base_sim_dir(SIM_FILES_DIR)
 
 # Add optimizer_core to sys path so we can import input_generator
 sys.path.append(os.path.join(PARENT_DIR, "optimizer_core"))
@@ -69,7 +79,10 @@ def execute_run(trial_id: int, parameters: Dict[str, Any], constraints: Dict[str
     # Resolve sim root + base dir.  When no override is provided we keep the
     # exact module-level constants so existing callers see no change.
     sim_root = sim_root_override if sim_root_override else SIM_FILES_DIR
-    base_sim_dir = os.path.join(sim_root, "T60_2850rpm_8bar_100d_base")
+    base_sim_dir = get_base_sim_dir(sim_root)
+    if not base_sim_dir:
+        logger.error(f"[Trial {trial_id}] No base directory ending in '_base' found in {sim_root}")
+        return None
     trial_workspace = os.path.join(sim_root, f"workspace_trial_{trial_id}")
 
     try:
@@ -104,7 +117,7 @@ def execute_run(trial_id: int, parameters: Dict[str, Any], constraints: Dict[str
             logger.error(f"[Trial {trial_id}] options_piston.txt not found in {input_dir}")
             return None
             
-        with open(options_file, 'r', encoding='utf-8', errors='ignore') as f:
+        with open(options_file, 'r', encoding='utf-8-sig', errors='ignore') as f:
             lines = f.readlines()
             
         new_lines = []
@@ -119,7 +132,7 @@ def execute_run(trial_id: int, parameters: Dict[str, Any], constraints: Dict[str
             else:
                 new_lines.append(line)
                 
-        with open(options_file, 'w') as f:
+        with open(options_file, 'w', encoding='utf-8-sig') as f:
             f.writelines(new_lines)
 
         # 4. Run fsti_piston.exe

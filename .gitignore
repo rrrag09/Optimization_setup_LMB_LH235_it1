@@ -1,2 +1,15 @@
 .venv/
 IM/
+__pycache__/
+*.pyc
+*.exe
+*.dll
+*.log
+Thumbs.db
+optimization_results_*.txt
+optimization_run_*.log
+*.png
+*.svg
+*.bin
+*.dat
+Base_copy/Sim_files/IMs/

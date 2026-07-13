@@ -70,13 +70,26 @@ def _maybe_start_distributed(config: dict):
         required_items = [
             "worker_sim.py",
             "input_generator.py",
-            "data_extractor.py",
-            "T60_2850rpm_8bar_100d_base"
+            "data_extractor.py"
         ]
         for item in required_items:
             if not os.path.exists(os.path.join(wp, item)):
                 print(f"[Distributed] ERROR: Missing required item '{item}' in worker dir: {wp}", flush=True)
                 verification_failed = True
+                
+        # Dynamically check for a base folder ending in _base
+        has_base = False
+        try:
+            for item in os.listdir(wp):
+                if item.endswith("_base") and os.path.isdir(os.path.join(wp, item)):
+                    has_base = True
+                    break
+        except Exception:
+            pass
+            
+        if not has_base:
+            print(f"[Distributed] ERROR: Missing required item '..._base' directory in worker dir: {wp}", flush=True)
+            verification_failed = True
                 
     if verification_failed:
         raise RuntimeError("[Distributed] ERROR: Pre-flight check failed! Ensure all worker nodes have the "

@@ -8,8 +8,8 @@ echo Removing generated workspace directories (excluding 'IM' and folders ending
 for /d %%D in (*) do (
     set "delete_dir=1"
     
-    REM Skip 'IM'
-    if /I "%%~nxD"=="IM" set "delete_dir=0"
+    REM Skip 'IMs'
+    if /I "%%~nxD"=="IMs" set "delete_dir=0"
     
     REM Skip folders ending with 'base'
     echo %%~nxD| findstr /i /e "base" >nul

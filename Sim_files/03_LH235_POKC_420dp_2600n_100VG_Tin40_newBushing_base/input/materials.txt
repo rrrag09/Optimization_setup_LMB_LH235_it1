@@ -1,0 +1,109 @@
+// -------------------------- Materials definition ------------------------- //
+
+section material
+
+name    SPsteel
+E    2.1e11	// [Pa]
+nu    0.3	// []
+rho    7670	// [kg/m^3]
+lambda    42.6	// [W/mK]
+alpha    1.11E-05	// []
+
+endsection
+
+
+section material
+
+name    TPsteel
+E    2.07e11	// [Pa]
+nu    0.29	// []
+rho    7850	// [kg/m^3]
+lambda    25.7	// [W/mK]
+alpha    1.21E-05	// []
+
+endsection
+
+
+section material
+
+name    bushing
+E    1e11	// [Pa]
+nu    0.34	// []
+rho    8300	// [kg/m^3]
+lambda    76	// [W/mK]
+alpha    1.95E-05	// []
+
+endsection
+
+
+section material
+
+name    coating
+E    1e11	// [Pa]
+nu    0.34	// []
+rho    8300	// [kg/m^3]
+lambda    76	// [W/mK]
+alpha    1.95E-05	// []
+
+endsection
+
+
+section material
+
+name    piston
+E    2.1e11	// [Pa]
+nu    0.3	// []
+rho    7800	// [kg/m^3]
+lambda    43	// [W/mK]
+alpha    1.21E-05	// []
+
+endsection
+
+
+section material
+
+name    steel
+E    2.07e11	// [Pa]
+nu    0.29	// []
+rho    7860	// [kg/m^3]
+lambda    25.7	// [W/mK]
+alpha    1.21E-05	// []
+
+endsection
+
+
+section material
+
+name    CB_steel
+E    2.1e11	// [Pa]
+nu    0.29	// []
+rho    7760	// [kg/m^3]
+lambda    25.7	// [W/mK]
+alpha    1.21E-05	// []
+
+endsection
+
+
+section material
+
+name    slip_steel
+E    2.07e11	// [Pa]
+nu    0.29	// []
+rho    7850	// [kg/m^3]
+lambda    25.7	// [W/mK]
+alpha    1.21E-05	// []
+
+endsection
+
+
+section material
+
+name    slip_brass
+E    1.17e11	// [Pa]
+nu    0.34	// []
+rho    8300	// [kg/m^3]
+lambda    40.6	// [W/mK]
+alpha    1.813E-05	// []
+
+endsection
+

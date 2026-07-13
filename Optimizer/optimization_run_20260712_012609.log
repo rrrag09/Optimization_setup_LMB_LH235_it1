@@ -22,3 +22,798 @@ Optimization Settings:
 EXECUTION LOGS
 ============================================================
 
+--- Trial 11 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 20, clearance = 0.07]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 1100.00
+------------------------------
+
+--- Trial 13 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 30, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 1300.00
+------------------------------
+
+--- Trial 15 ---
+Testing Parameters: [lsp = 20.0, DC = 20, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 1500.00
+------------------------------
+
+--- Trial 17 ---
+Testing Parameters: [lsp = 0.0, DC = 32, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 1700.00
+------------------------------
+
+--- Trial 19 ---
+Testing Parameters: [lsp = 0.0, DC = 8, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 1900.00
+------------------------------
+
+--- Trial 1 ---
+Testing Parameters: [lsp = 18.0, DC = 2, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 100.00
+------------------------------
+
+--- Trial 3 ---
+Testing Parameters: [lsp = -5.0, DC = 26, case = 34, clearance = 0.076]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 300.00
+------------------------------
+
+--- Trial 5 ---
+Testing Parameters: [lsp = -10.0, DC = 20, case = 20, clearance = 0.032]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 500.00
+------------------------------
+
+--- Trial 7 ---
+Testing Parameters: [lsp = 20.0, DC = 20, case = 20, clearance = 0.024]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 700.00
+------------------------------
+
+--- Trial 9 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: Unexpected error: [Errno 28] No space left on device
+Assigned Penalty Cost: 900.00
+------------------------------
+
+--- Trial 20 ---
+Testing Parameters: [lsp = 5.0, DC = 20, case = 20, clearance = 0.034]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.exe', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\fsti_piston.exe', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Air.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\Air.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_valveplate.txt'")]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.exe', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\fsti_piston.exe', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Air.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\Air.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_20\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_20\\\\input\\\\thermal_valveplate.txt'")]
+
+Assigned Penalty Cost: 2000.00
+------------------------------
+
+--- Trial 21 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_valveplate.txt'")]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_21\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_21\\\\input\\\\thermal_valveplate.txt'")]
+
+Assigned Penalty Cost: 2100.00
+------------------------------
+
+--- Trial 22 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 18, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.exe', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\fsti_piston.exe', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Air.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\Air.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_valveplate.txt'")]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.exe', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\fsti_piston.exe', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Air.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\Air.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_22\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_22\\\\input\\\\thermal_valveplate.txt'")]
+
+Assigned Penalty Cost: 2200.00
+------------------------------
+
+--- Trial 23 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 20, clearance = 0.044]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\p_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_block.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_swashplate.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_valveplate.txt', '[Errno 28] No space left on device')]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\p_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_block.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_swashplate.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_23\\input\\thermal_valveplate.txt', '[Errno 28] No space left on device')]
+
+Assigned Penalty Cost: 2300.00
+------------------------------
+
+--- Trial 24 ---
+Testing Parameters: [lsp = 7.0, DC = 20, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_24\\fsti_piston.dll', '[Errno 28] No space left on device')]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_24\\fsti_piston.dll', '[Errno 28] No space left on device')]
+
+Assigned Penalty Cost: 2400.00
+------------------------------
+
+--- Trial 25 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 30, clearance = 0.078]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\lubrication_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\operatingconditions.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\options_block.txt', '[Errno 28] No space left on device')]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\lubrication_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\operatingconditions.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_25\\input\\options_block.txt', '[Errno 28] No space left on device')]
+
+Assigned Penalty Cost: 2500.00
+------------------------------
+
+--- Trial 26 ---
+Testing Parameters: [lsp = 6.0, DC = 29, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 26 = 0.00
+------------------------------
+
+--- Trial 27 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 32, clearance = 0.064]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\operatingconditions.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\options_block.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\options_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\p_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\thermal_block.txt', '[Errno 28] No space left on device')]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\operatingconditions.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\options_block.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\options_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\p_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_27\\input\\thermal_block.txt', '[Errno 28] No space left on device')]
+
+Assigned Penalty Cost: 2700.00
+------------------------------
+
+--- Trial 28 ---
+Testing Parameters: [lsp = -7.0, DC = 20, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_28\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_28\\input\\pfile.txt', '[Errno 28] No space left on device')]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_28\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_28\\input\\pfile.txt', '[Errno 28] No space left on device')]
+
+Assigned Penalty Cost: 2800.00
+------------------------------
+
+--- Trial 29 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 32, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\operatingconditions.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\options_block.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\options_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\p_module.txt', '[Errno 28] No space left on device')]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\operatingconditions.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\options_block.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\options_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_29\\input\\p_module.txt', '[Errno 28] No space left on device')]
+
+Assigned Penalty Cost: 2900.00
+------------------------------
+
+--- Trial 30 ---
+Testing Parameters: [lsp = 1.0, DC = 20, case = 38, clearance = 0.038]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 30 = 0.00
+------------------------------
+
+--- Trial 31 ---
+Testing Parameters: [lsp = 12.0, DC = 36, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 31 = 0.00
+------------------------------
+
+--- Trial 32 ---
+Testing Parameters: [lsp = 12.0, DC = 18, case = 20, clearance = 0.034]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 32 = 0.00
+------------------------------
+
+--- Trial 33 ---
+Testing Parameters: [lsp = -6.0, DC = 34, case = 20, clearance = 0.056]
+FAILURE: Simulation failed for these parameters.
+Error: [WinError 112] There is not enough space on the disk: 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_33'
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 457, in _copytree
+    os.makedirs(dst, exist_ok=dirs_exist_ok)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\os.py", line 225, in makedirs
+    mkdir(name, mode)
+OSError: [WinError 112] There is not enough space on the disk: 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_33'
+
+Assigned Penalty Cost: 3300.00
+------------------------------
+
+--- Trial 34 ---
+Testing Parameters: [lsp = 12.0, DC = 20, case = 20, clearance = 0.054]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 34 = 0.00
+------------------------------
+
+--- Trial 35 ---
+Testing Parameters: [lsp = 6.0, DC = 32, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 35 = 0.00
+------------------------------
+
+--- Trial 36 ---
+Testing Parameters: [lsp = -20.0, DC = 29, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 36 = 0.00
+------------------------------
+
+--- Trial 37 ---
+Testing Parameters: [lsp = -15.0, DC = 29, case = 30, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 37 = 0.00
+------------------------------
+
+--- Trial 38 ---
+Testing Parameters: [lsp = -5.0, DC = 29, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 38 = 0.00
+------------------------------
+
+--- Trial 39 ---
+Testing Parameters: [lsp = 6.0, DC = 29, case = 20, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 39 = 0.00
+------------------------------
+
+--- Trial 40 ---
+Testing Parameters: [lsp = 6.0, DC = 29, case = 20, clearance = 0.062]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.exe', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\fsti_piston.exe', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Air.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\Air.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\lubrication_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\options_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\p_module.txt', '[Errno 28] No space left on device')]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.exe', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\fsti_piston.exe', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Air.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\Air.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\lubrication_module.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\materials.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\options_piston.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\options_slipper.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\pfile.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_40\\input\\p_module.txt', '[Errno 28] No space left on device')]
+
+Assigned Penalty Cost: 4000.00
+------------------------------
+
+--- Trial 41 ---
+Testing Parameters: [lsp = 18.0, DC = 29, case = 17, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 41 = 0.00
+------------------------------
+
+--- Trial 42 ---
+Testing Parameters: [lsp = 6.0, DC = 31, case = 20, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 42 = 0.00
+------------------------------
+
+--- Trial 43 ---
+Testing Parameters: [lsp = 6.0, DC = 29, case = 39, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 43 = 0.00
+------------------------------
+
+--- Trial 44 ---
+Testing Parameters: [lsp = 6.0, DC = 27, case = 14, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 44 = 0.00
+------------------------------
+
+--- Trial 45 ---
+Testing Parameters: [lsp = 6.0, DC = 10, case = 20, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 45 = 0.00
+------------------------------
+
+--- Trial 46 ---
+Testing Parameters: [lsp = 6.0, DC = 29, case = 21, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 46 = 0.00
+------------------------------
+
+--- Trial 47 ---
+Testing Parameters: [lsp = 6.0, DC = 29, case = 24, clearance = 0.052]
+FAILURE: Simulation failed for these parameters.
+Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_valveplate.txt'")]
+Traceback (most recent call last):
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 334, in main
+    metrics, err = run_trial(trial_id, params, dry_run=args.dry_run)
+  File "C:\Sim\03LMB\LH235\sim_node_2\Sim_files\worker_sim.py", line 234, in run_trial
+    shutil.copytree(base, workspace)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 556, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\shutil.py", line 512, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\fsti_piston.dll', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\fsti_piston.dll', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\Area.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\Area.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\bushing_micro.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\bushing_micro.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\geometry.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\geometry.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\lubrication_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\lubrication_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\lubrication_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\materials.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\materials.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\materials.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\oil.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\oil.txt', '[Errno 28] No space left on device'), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\operatingconditions.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\operatingconditions.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\operatingconditions.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\options_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\options_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\options_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\options_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\options_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\options_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\options_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\pfile.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\pfile.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\pfile.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\p_module.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\p_module.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\p_module.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_block.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_block.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_block.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_piston.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_piston.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_piston.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_slipper.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_slipper.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_slipper.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_swashplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_swashplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_swashplate.txt'"), ('C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\T60_2850rpm_8bar_100d_base\\input\\thermal_valveplate.txt', 'C:\\Sim\\03LMB\\LH235\\sim_node_2\\Sim_files\\workspace_trial_47\\input\\thermal_valveplate.txt', "[Errno 28] No space left on device: 'C:\\\\Sim\\\\03LMB\\\\LH235\\\\sim_node_2\\\\Sim_files\\\\workspace_trial_47\\\\input\\\\thermal_valveplate.txt'")]
+
+Assigned Penalty Cost: 4700.00
+------------------------------
+
+--- Trial 48 ---
+Testing Parameters: [lsp = 16.0, DC = 29, case = 20, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 48 = 0.00
+------------------------------
+
+--- Trial 49 ---
+Testing Parameters: [lsp = 7.0, DC = 29, case = 20, clearance = 0.024]
+Simulation completed successfully.
+Total Power Loss: None
+Recorded Metrics:
+  - Total_powerloss: None
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 0.00
+  - Piston_Txt_Row_Count: 0.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 49 = 0.00
+------------------------------
+
+--- Trial 12 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 10, clearance = 0.028]
+Simulation completed successfully.
+Total Power Loss: 2156.78
+Recorded Metrics:
+  - Total_powerloss: 2156.78
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 12 = 1078.39
+------------------------------
+
+--- Trial 0 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: 2046.29
+Recorded Metrics:
+  - Total_powerloss: 2046.29
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 0 = 1023.15
+------------------------------
+
+--- Trial 14 ---
+Testing Parameters: [lsp = 0.0, DC = 39, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: 2312.11
+Recorded Metrics:
+  - Total_powerloss: 2312.11
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 14 = 1156.05
+------------------------------
+
+--- Trial 16 ---
+Testing Parameters: [lsp = 4.0, DC = 20, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: 2008.26
+Recorded Metrics:
+  - Total_powerloss: 2008.26
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 16 = 1004.13
+------------------------------
+
+--- Trial 18 ---
+Testing Parameters: [lsp = 0.0, DC = 4, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: 1274.49
+Recorded Metrics:
+  - Total_powerloss: 1274.49
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 18 = 637.25
+------------------------------
+
+--- Trial 8 ---
+Testing Parameters: [lsp = 0.0, DC = 22, case = 20, clearance = 0.026]
+Simulation completed successfully.
+Total Power Loss: 1229.42
+Recorded Metrics:
+  - Total_powerloss: 1229.42
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 8 = 614.71
+------------------------------
+
+--- Trial 2 ---
+Testing Parameters: [lsp = 0.0, DC = 20, case = 15, clearance = 0.054]
+Simulation completed successfully.
+Total Power Loss: 3200.80
+Recorded Metrics:
+  - Total_powerloss: 3200.80
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 2 = 1600.40
+------------------------------
+
+--- Trial 10 ---
+Testing Parameters: [lsp = -16.0, DC = 20, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: 2498.18
+Recorded Metrics:
+  - Total_powerloss: 2498.18
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 10 = 1249.09
+------------------------------
+
+--- Trial 6 ---
+Testing Parameters: [lsp = 0.0, DC = 18, case = 20, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: 1937.81
+Recorded Metrics:
+  - Total_powerloss: 1937.81
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 6 = 968.90
+------------------------------
+
+--- Trial 4 ---
+Testing Parameters: [lsp = 0.0, DC = 36, case = 36, clearance = 0.056]
+Simulation completed successfully.
+Total Power Loss: 1801.13
+Recorded Metrics:
+  - Total_powerloss: 1801.13
+  - Wear_depth: None
+  - Target_Revolutions: 5.00
+  - Completed_Revolutions: 5.00
+  - Piston_Txt_Row_Count: 2250.00
+  - is_successful: 1.00
+  - penalty: 0.00
+Total Loss for Trial 4 = 900.56
+------------------------------
+
+============================================================
+FINAL OPTIMIZATION SUMMARY
+============================================================
+
+Top 10 Best Designs Found:
+
+Rank 1:
+  Total Cost: 0.00
+  Parameters: {'lsp': 6.0, 'DC': 29, 'case': 20, 'clearance': 0.056}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 2:
+  Total Cost: 0.00
+  Parameters: {'lsp': 1.0, 'DC': 20, 'case': 38, 'clearance': 0.038}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 3:
+  Total Cost: 0.00
+  Parameters: {'lsp': 12.0, 'DC': 36, 'case': 20, 'clearance': 0.056}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 4:
+  Total Cost: 0.00
+  Parameters: {'lsp': 12.0, 'DC': 18, 'case': 20, 'clearance': 0.034}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 5:
+  Total Cost: 0.00
+  Parameters: {'lsp': 12.0, 'DC': 20, 'case': 20, 'clearance': 0.054}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 6:
+  Total Cost: 0.00
+  Parameters: {'lsp': 6.0, 'DC': 32, 'case': 20, 'clearance': 0.056}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 7:
+  Total Cost: 0.00
+  Parameters: {'lsp': -20.0, 'DC': 29, 'case': 20, 'clearance': 0.056}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 8:
+  Total Cost: 0.00
+  Parameters: {'lsp': -15.0, 'DC': 29, 'case': 30, 'clearance': 0.056}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 9:
+  Total Cost: 0.00
+  Parameters: {'lsp': -5.0, 'DC': 29, 'case': 20, 'clearance': 0.056}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Rank 10:
+  Total Cost: 0.00
+  Parameters: {'lsp': 6.0, 'DC': 29, 'case': 20, 'clearance': 0.024}
+  Metrics:
+    - Total_powerloss: None
+    - Wear_depth: None
+    - is_successful: 1.00
+
+Optimization Run Completed.

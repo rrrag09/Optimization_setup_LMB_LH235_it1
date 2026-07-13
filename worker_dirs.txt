@@ -1,9 +1,9 @@
-﻿# ==============================================================================
+# ==============================================================================
 # WORKER DIRECTORIES FOR DISTRIBUTED CASPAR OPTIMIZATION
 # ==============================================================================
 #
 # One absolute path per line.  Each path must point to a copy of Sim_files\
-# (containing IM\ and T60_2850rpm_8bar_100d_base\) that has been staged with:
+# (containing IMs\ and T60_2850rpm_8bar_100d_base\) that has been staged with:
 #
 #   * worker_sim.py          (from Optimizer\simulation_interface\distributed\)
 #   * input_generator.py     (from Optimizer\optimizer_core\)
@@ -21,6 +21,8 @@
 
 \\172.26.120.188\CasparSims\03LMB\sim_node_1\Sim_files
 \\172.26.120.172\Sim\03LMB\LH235\sim_node_2\Sim_files
+\\172.26.120.173\E$\01_CasparSims\05_LMB\OPti\Sim_node_3\Sim_files
+
 
 
 #

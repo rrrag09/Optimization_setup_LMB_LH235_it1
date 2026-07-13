@@ -141,7 +141,7 @@ optimization:
 # trials in-process on the local Sim_files (bit-identical to the old behavior).
 #
 # SETUP (one-time, per remote drive):
-#   1. Copy the entire Sim_files\ folder (including IM\ and the T60_..._base\
+#   1. Copy the entire Sim_files\ folder (including IMs\ and the 03_LH235_..._base\
 #      subfolder) to a target drive (e.g. D:\sim_node_2\Sim_files\).
 #   2. Copy Optimizer\simulation_interface\distributed\worker_sim.py +
 #      Optimizer\optimizer_core\input_generator.py +

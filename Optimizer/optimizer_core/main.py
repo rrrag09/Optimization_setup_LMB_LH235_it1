@@ -217,6 +217,9 @@ def evaluate_trial(parameterization: Dict[str, Any], trial_index: int) -> Dict[s
 
         raw_metrics = get_raw_metrics(simulation_metrics, parameters=parameterization, config=CONFIG)
 
+        # Inject trial_index into raw_metrics so calculate_loss can use it for penalty
+        raw_metrics['trial_index'] = trial_index
+
         # Calculate local penalty for consistent logging
         try:
             res = calculate_loss(raw_metrics, CONFIG)
@@ -290,7 +293,7 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
         for _, row in df.iterrows():
             try:
                 metrics: Dict[str, float] = {}
-                for key in ('Total_powerloss', 'Wear_depth'):
+                for key in ('Total_powerloss', 'Wear_depth', 'Target_Revolutions', 'Completed_Revolutions', 'trial_index'):
                     v = row.get(key)
                     if v is not None and not pd.isna(v):
                         metrics[key] = float(v)
@@ -326,6 +329,7 @@ def plot_optimization_history(df: pd.DataFrame, constraints: Dict[str, Any] = No
     params = [p for p in raw_params if p not in metrics_to_bottom] + metrics_to_bottom
 
     import math
+    import textwrap
     import matplotlib.gridspec as gridspec
     
     num_params = len(params)
@@ -663,6 +667,7 @@ def _run_distributed_main_loop(total_iterations: int, batch_size: int) -> None:
             is_future_failure = status != 'ok'
 
             # Compute loss the same way evaluate_trial does.
+            raw_metrics['trial_index'] = trial_id
             try:
                 res = calculate_loss(raw_metrics, CONFIG)
                 loss = res['loss']

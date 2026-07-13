@@ -43,7 +43,7 @@ def calculate_loss(metrics: Dict[str, Any], config: Dict[str, Any]) -> Dict[str,
     wear_depth = metrics.get('Wear_depth')
     
     # Baseline Normalization (divide by 1 for now)
-    norm_powerloss = (total_powerloss / 1.0) if total_powerloss is not None else None
+    norm_powerloss = (total_powerloss / 11718) if total_powerloss is not None else None
     
     if norm_powerloss is not None:
         base += 0.50 * norm_powerloss
@@ -63,15 +63,16 @@ def calculate_loss(metrics: Dict[str, Any], config: Dict[str, Any]) -> Dict[str,
 
     total_loss = base + penalty
 
-    # Revolution penalty multiplier  (Caspar-specific safety net - unchanged)
     target_revs = metrics.get('Target_Revolutions', 5)
     completed_revs = metrics.get('Completed_Revolutions', 5)
+    trial_index = int(metrics.get('trial_index', 1))
 
     if completed_revs < target_revs:
-        missed_revs = target_revs - completed_revs
-        # 1 missed = 10% (1.1x), 2 missed = 20% (1.2x), etc.
-        multiplier = 1.0 + (0.10 * missed_revs)
-        total_loss = total_loss * multiplier
+        # User requested penalty based on iteration number
+        if trial_index <= 10:
+            total_loss = 10.0
+        else:
+            total_loss = float(trial_index)
 
     return {
         'base': base,
@@ -115,6 +116,12 @@ def get_raw_metrics(metrics: Dict[str, Any], parameters: Optional[Dict[str, Any]
     else:
         raw_results["is_crash"] = False
 
-    raw_results["is_successful"] = 1.0
+    target_revs = raw_results.get('Target_Revolutions', 5.0)
+    completed_revs = raw_results.get('Completed_Revolutions', 5.0)
+    
+    if completed_revs < target_revs:
+        raw_results["is_successful"] = 0.0
+    else:
+        raw_results["is_successful"] = 1.0
 
     return raw_results

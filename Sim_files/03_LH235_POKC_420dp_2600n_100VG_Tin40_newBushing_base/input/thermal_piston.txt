@@ -1,0 +1,67 @@
+// ------------------------- general informations -------------------------- //
+
+section general
+
+// mesh file
+meshFile	../IMs/pistoncylinder/thermal/piston_th.inp
+// inertial relief option: 1->active, 0->not active
+IR		1
+// max number of iterations for the linear solver
+maxIters		2000
+// solver tolerance
+tolerance		1E-06
+
+
+endsection
+
+// -------------------------- Volume sets ---------------------------------- //
+// list of volume set and associated material name (located in materials.txt)
+
+section materials
+piston_volume    piston
+
+endsection
+
+// -------------------------- Boundaries ---------------------------------- //
+
+section boundary
+
+type    mixed
+set     Case
+Tinf      60.0	// [C]
+h      5650	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     DC
+Tinf      58.0	// [C]
+h      5850	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     socket
+Tinf      53.5	// [C]
+h      5000	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     socket_zconst
+Tinf      58.0	// [C]
+h      5000	// [W/Km^2]
+
+
+endsection
+
+// -------------------------- Constraints ---------------------------------- //

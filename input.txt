@@ -7,9 +7,9 @@ optimization:
   previous_log_file: "previous.log"
 
   batch_search: 0
-  batch_size: 20
-  total_iterations: 50
-  num_initial_trials: 20
+  batch_size: 60
+  total_iterations: 500
+  num_initial_trials: 80
   keep_top_k: 10
 
   objective_rounding_decimals: 4
@@ -44,7 +44,7 @@ optimization:
 distributed:
   enabled: 1
   remote_daemons: 1
-  workers_per_node: 10
+  workers_per_node: 20
   worker_dirs_file: "worker_dirs.txt"
   poll_interval_seconds: 600
   request_timeout_seconds: 172800

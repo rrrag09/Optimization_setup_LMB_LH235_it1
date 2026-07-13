@@ -1,0 +1,118 @@
+// ------------------------- general informations -------------------------- //
+
+section general
+
+// mesh file
+meshFile	../IMs/pistoncylinder/thermal/bushing_th_nocoat_it7_bigger_bushing_with_chamfer.inp
+// inertial relief option: 1->active, 0->not active
+IR		1
+// max number of iterations for the linear solver
+maxIters		4000
+// solver tolerance
+tolerance		1E-06
+
+
+endsection
+
+// -------------------------- Volume sets ---------------------------------- //
+// list of volume set and associated material name (located in materials.txt)
+
+section materials
+block_volume    CB_steel
+bushing_volume    bushing
+
+endsection
+
+// -------------------------- Boundaries ---------------------------------- //
+
+section boundary
+
+type    mixed
+set     DC
+Tinf      58.0	// [C]
+h      5150	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     case_inner
+Tinf      60.0	// [C]
+h      58	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     case_outer
+Tinf      60.0	// [C]
+h      4839	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     spline
+Tinf      54.4	// [C]
+h      5000	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     case_top
+Tinf      53.5	// [C]
+h      4953	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     case_stationary_top
+Tinf      54.4	// [C]
+h      1000	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     case_stationary_bot
+Tinf      54.4	// [C]
+h      1000	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     case_bottom
+Tinf      52.9	// [C]
+h      3627	// [W/Km^2]
+
+
+endsection
+
+section boundary
+
+type    mixed
+set     gap_block
+Tinf      52.9	// [C]
+h      5000	// [W/Km^2]
+
+
+endsection
+
+// -------------------------- Constraints ---------------------------------- //

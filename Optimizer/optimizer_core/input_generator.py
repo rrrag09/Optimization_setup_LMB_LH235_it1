@@ -49,7 +49,7 @@ def save_profile_txt(data, filepath):
     y = data['y']
     np.savetxt(filepath, np.column_stack([x, y]), fmt="%.6f", delimiter="\t")
 
-def generate_profile(case, DC, lsp, output_path, l_KG=74.753):
+def generate_profile(case, DC, lsp, output_path, l_KG=62.5):
     """
     case: delta_top (microns)
     DC: delta_bot (microns)
@@ -73,10 +73,10 @@ def update_geometry_clearance(input_dir: str, clearance: float):
         return False, f"geometry.txt not found at {geom_path}"
     
     try:
-        with open(geom_path, 'r', encoding='utf-8') as f:
+        with open(geom_path, 'r', encoding='utf-8-sig') as f:
             lines = f.readlines()
             
-        dk_val = 29.0
+        dk_val = 29.436
         for line in lines:
             if line.strip().startswith('dK\t') or line.strip().startswith('dK '):
                 parts = line.split()
@@ -92,7 +92,7 @@ def update_geometry_clearance(input_dir: str, clearance: float):
                 lines[i] = f"{indent}dZ\t{new_dz:.6f}\n"
                 break
                 
-        with open(geom_path, 'w', encoding='utf-8') as f:
+        with open(geom_path, 'w', encoding='utf-8-sig') as f:
             f.writelines(lines)
             
         return True, ""

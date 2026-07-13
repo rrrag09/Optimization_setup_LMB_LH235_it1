@@ -78,7 +78,7 @@ def edit_options_piston_txt(input_dir: str, profile_filename: str):
     if not os.path.exists(options_file):
         return False, f"options_piston.txt not found in {input_dir}"
 
-    with open(options_file, "r", encoding="utf-8", errors="ignore") as f:
+    with open(options_file, "r", encoding="utf-8-sig", errors="ignore") as f:
         lines = f.readlines()
 
     new_lines = []
@@ -93,7 +93,7 @@ def edit_options_piston_txt(input_dir: str, profile_filename: str):
         else:
             new_lines.append(line)
 
-    with open(options_file, "w") as f:
+    with open(options_file, "w", encoding="utf-8-sig") as f:
         f.writelines(new_lines)
     return True, None
 
