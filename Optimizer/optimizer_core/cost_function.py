@@ -67,17 +67,20 @@ def calculate_loss(metrics: Dict[str, Any], config: Dict[str, Any]) -> Dict[str,
     completed_revs = metrics.get('Completed_Revolutions', 5)
     trial_index = int(metrics.get('trial_index', 1))
 
+    p_feas = 1.0 if penalty == 0 else 0.0
+
     if completed_revs < target_revs:
         # User requested penalty based on iteration number
         if trial_index <= 10:
             total_loss = 10.0
         else:
             total_loss = float(trial_index)
+        p_feas = 0.0
 
     return {
         'base': base,
         'penalty': penalty,
-        'P_feas': 1.0 if penalty == 0 else 0.0,
+        'P_feas': p_feas,
         'loss': total_loss
     }
 
