@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Optimization Simulation Report (LIVE)</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 50px; }
+        h1 {
+            font-size: 2.5rem; font-weight: 700;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 50px; }
+        .stat-card { background-color: var(--card-bg); padding: 30px; border-radius: 16px; text-align: center; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255,255,255,0.05); }
+        .stat-card h3 { color: var(--text-muted); font-size: 1.1rem; margin: 0 0 15px 0; font-weight: 400; }
+        .stat-card .value { font-size: 3rem; font-weight: 700; color: var(--text-main); margin: 0; }
+        .section { background-color: var(--card-bg); padding: 30px; border-radius: 16px; margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.05); }
+        .section h2 { color: var(--accent); margin-top: 0; font-size: 1.5rem; }
+        
+        .charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .chart-box { background-color: rgba(0,0,0,0.2); border-radius: 12px; padding: 10px; height: 300px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        th { background-color: rgba(0,0,0,0.2); color: var(--text-muted); font-weight: 600; }
+        tr:hover { background-color: rgba(255,255,255,0.02); }
+        
+        #error-banner {
+            display: none;
+            background-color: #ef4444;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="error-banner"></div>
+
+    <div class="header">
+        <h1>Simulation Optimization Report <span style="font-size:1rem; background:#10b981; padding:5px 10px; border-radius:20px; vertical-align:middle;">LIVE</span></h1>
+        <p style="color: var(--text-muted); font-size: 1.2rem;">Dynamically parsing: <code>optimization_run_20260713_231210.log</code></p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Simulations Ran</h3>
+            <p class="value" id="total_sims">Loading...</p>
+        </div>
+        <div class="stat-card" style="border-bottom: 4px solid var(--success);">
+            <h3>Runs with ≥ 4 Revolutions</h3>
+            <p class="value" id="rev4_count">-</p>
+        </div>
+        <div class="stat-card" style="border-bottom: 4px solid var(--warning);">
+            <h3>5 Revs & ≥ 4000 Rows</h3>
+            <p class="value" id="rev5_count">-</p>
+        </div>
+    </div>
+
+    <div class="section" id="section_rev4" style="display:none;">
+        <h2>Runs Reaching ≥ 4 Revolutions</h2>
+        <h3 style="color: #cbd5e1; border-bottom: 1px solid #334155; padding-bottom: 10px;">1. 3D Spatial View (Orthographic)</h3>
+        <div id="plot3d_rev4" style="width: 100%; height: 500px; margin-bottom: 40px;"></div>
+        
+        <h3 style="color: #cbd5e1; border-bottom: 1px solid #334155; padding-bottom: 10px;">2. 2D Parameter Breakdown</h3>
+        <div class="charts-grid" id="grid_rev4"></div>
+        <div id="table_rev4"></div>
+    </div>
+
+    <div class="section" id="section_rev5" style="display:none;">
+        <h2>Exceptional Runs: 5 Revolutions & ≥ 4000 Rows</h2>
+        <h3 style="color: #cbd5e1; border-bottom: 1px solid #334155; padding-bottom: 10px;">1. 3D Spatial View (Orthographic)</h3>
+        <div id="plot3d_rev5_4000" style="width: 100%; height: 500px; margin-bottom: 40px;"></div>
+        
+        <h3 style="color: #cbd5e1; border-bottom: 1px solid #334155; padding-bottom: 10px;">2. 2D Parameter Breakdown</h3>
+        <div class="charts-grid" id="grid_rev5"></div>
+        <div id="table_rev5"></div>
+    </div>
+</div>
+
+<script>
+    async function loadAndParseLog() {
+        try {
+            // Attempt to fetch the log file directly
+            const response = await fetch('optimization_run_20260713_231210.log', {cache: "no-store"});
+            if(!response.ok) throw new Error("File not found or blocked.");
+            const text = await response.text();
+            
+            // Parse the log file
+            const blocks = text.split('--- Trial ');
+            let trials = [];
+            
+            for(let i=1; i<blocks.length; i++) {
+                let block = blocks[i];
+                let trialIdMatch = block.match(/^(\d+)\s*---/);
+                if(!trialIdMatch) continue;
+                
+                let trial_data = {id: parseInt(trialIdMatch[1])};
+                
+                let paramMatch = block.match(/Testing Parameters:\s*\[(.*?)\]/);
+                if(paramMatch) {
+                    let params = paramMatch[1].split(',');
+                    params.forEach(kv => {
+                        let parts = kv.split('=');
+                        if(parts.length == 2) {
+                            trial_data[parts[0].trim()] = parseFloat(parts[1].trim());
+                        }
+                    });
+                }
+                
+                let wearMatch = block.match(/-\s*Wear_depth:\s*([\d\.]+)/);
+                if(wearMatch) trial_data['wear_depth'] = parseFloat(wearMatch[1]);
+                
+                let revMatch = block.match(/-\s*Completed_Revolutions:\s*([\d\.]+)/);
+                if(revMatch) trial_data['revs'] = parseFloat(revMatch[1]);
+                
+                let rowMatch = block.match(/-\s*Piston_Txt_Row_Count:\s*([\d\.]+)/);
+                if(rowMatch) trial_data['rows'] = parseFloat(rowMatch[1]);
+                
+                if('revs' in trial_data) {
+                    trials.push(trial_data);
+                }
+            }
+            
+            let rev4_sims = trials.filter(t => t.revs >= 4.0);
+            let rev5_4000_sims = trials.filter(t => t.revs === 5.0 && t.rows >= 4000.0);
+            
+            // Update Top KPIs
+            document.getElementById('total_sims').innerText = trials.length;
+            document.getElementById('rev4_count').innerText = rev4_sims.length;
+            document.getElementById('rev5_count').innerText = rev5_4000_sims.length;
+
+            // Render UI
+            document.getElementById('section_rev4').style.display = 'block';
+            document.getElementById('section_rev5').style.display = 'block';
+
+            renderSection('plot3d_rev4', 'grid_rev4', 'table_rev4', rev4_sims);
+            renderSection('plot3d_rev5_4000', 'grid_rev5', 'table_rev5', rev5_4000_sims);
+
+        } catch(e) {
+            console.error(e);
+            document.getElementById('error-banner').style.display = 'block';
+            document.getElementById('error-banner').innerHTML = `
+                <strong>⚠️ Browser Security Blocked Local File Access ⚠️</strong><br><br>
+                Browsers do not allow an HTML file to silently read other files on your hard drive (CORS limitation for <code>file://</code> URLs).<br><br>
+                <b>How to fix this:</b><br>
+                1. Double-click the <b>view_live_report.bat</b> file I just created for you instead of opening the HTML file directly.<br>
+                2. It will bypass this security rule and automatically open the live dashboard for you!
+            `;
+            document.getElementById('total_sims').innerText = "Error";
+        }
+    }
+
+    function renderSection(plot3dId, gridId, tableId, data) {
+        if(data.length === 0) {
+            document.getElementById(plot3dId).innerHTML = "<p style='text-align:center; padding: 50px; color: #94a3b8;'>No data available.</p>";
+            document.getElementById(gridId).innerHTML = "";
+            document.getElementById(tableId).innerHTML = "";
+            return;
+        }
+
+        // 3D Plot
+        const trace = {
+            x: data.map(d => d.case),
+            y: data.map(d => d.DC),
+            z: data.map(d => d.lsp),
+            mode: 'markers',
+            marker: {
+                size: 14,
+                color: data.map(d => d.wear_depth),
+                colorscale: 'Jet',
+                showscale: true,
+                colorbar: {title: 'Wear Depth', tickfont: {color: '#f8fafc'}, titlefont: {color: '#f8fafc'}},
+                opacity: 0.9,
+                line: { color: 'rgba(255,255,255,0.5)', width: 1 }
+            },
+            type: 'scatter3d',
+            text: data.map(d => `Trial: ${d.id}<br>Wear Depth: ${d.wear_depth}<br>Clearance: ${d.clearance}<br>Revs: ${d.revs}`),
+            hoverinfo: 'text'
+        };
+
+        const layout = {
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#f8fafc' },
+            margin: { l: 0, r: 0, b: 0, t: 0 },
+            dragmode: 'turntable',
+            scene: {
+                aspectmode: 'cube',
+                xaxis: {title: 'Case', backgroundcolor: "rgba(0,0,0,0)", gridcolor: "rgba(255,255,255,0.1)", showbackground: false, showspikes: false},
+                yaxis: {title: 'DC', backgroundcolor: "rgba(0,0,0,0)", gridcolor: "rgba(255,255,255,0.1)", showbackground: false, showspikes: false},
+                zaxis: {title: 'LSP', backgroundcolor: "rgba(0,0,0,0)", gridcolor: "rgba(255,255,255,0.1)", showbackground: false, showspikes: false},
+                camera: {
+                    projection: { type: 'orthographic' },
+                    up: {x: 0, y: 0, z: 1},
+                    center: {x: 0, y: 0, z: 0},
+                    eye: {x: 1.5, y: 1.5, z: 1.5}
+                }
+            }
+        };
+        Plotly.newPlot(plot3dId, [trace], layout, {responsive: true});
+
+        // 2D Bar Charts
+        document.getElementById(gridId).innerHTML = "";
+        createBarChart(gridId, data, 'lsp', 'LSP', '#3b82f6');
+        createBarChart(gridId, data, 'case', 'Case', '#8b5cf6');
+        createBarChart(gridId, data, 'DC', 'DC', '#10b981');
+        createBarChart(gridId, data, 'clearance', 'Clearance', '#f59e0b');
+        createBarChart(gridId, data, 'wear_depth', 'Wear Depth', '#ef4444');
+
+        // Table
+        let tableHTML = "<table><thead><tr><th>Trial ID</th><th>LSP</th><th>Case</th><th>DC</th><th>Clearance</th><th>Wear Depth</th><th>Revs</th><th>Row Count</th></tr></thead><tbody>";
+        data.forEach(d => {
+            tableHTML += `<tr>
+                <td><strong>#${d.id}</strong></td>
+                <td>${d.lsp}</td>
+                <td>${d.case}</td>
+                <td>${d.DC}</td>
+                <td>${d.clearance}</td>
+                <td><span style="color:var(--warning)">${d.wear_depth}</span></td>
+                <td><span style="color:var(--success)">${d.revs}</span></td>
+                <td>${d.rows}</td>
+            </tr>`;
+        });
+        tableHTML += "</tbody></table>";
+        document.getElementById(tableId).innerHTML = tableHTML;
+    }
+
+    function createBarChart(containerId, data, parameter, title, color) {
+        const divId = containerId + '_' + parameter;
+        document.getElementById(containerId).innerHTML += `<div id="${divId}" class="chart-box"></div>`;
+
+        const trace = {
+            x: data.map(d => `Trial ${d.id}`),
+            y: data.map(d => d[parameter]),
+            type: 'bar',
+            marker: { color: color },
+            text: data.map(d => d[parameter]),
+            textposition: 'auto',
+        };
+
+        const layout = {
+            title: { text: title, font: { color: '#f8fafc', size: 16 } },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#94a3b8' },
+            margin: { t: 40, b: 40, l: 40, r: 20 },
+            xaxis: { gridcolor: "rgba(255,255,255,0.1)" },
+            yaxis: { gridcolor: "rgba(255,255,255,0.1)" }
+        };
+
+        Plotly.newPlot(divId, [trace], layout, {responsive: true, displayModeBar: false});
+    }
+
+    // Trigger parsing on load
+    loadAndParseLog();
+</script>
+</body>
+</html>
